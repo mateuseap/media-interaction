@@ -1,0 +1,16 @@
+import { strict as a } from 'node:assert';
+import { escolherPalavras, pontos, pt, reconheceu, resumo, sanear, simplificar } from './regras';
+import { rasterizar } from './raster';
+const s = simplificar([[0, 1, 2, 3, 4, 100], [0, 0.1, 0, 0.1, 0, 0]]); a.deepEqual(s, [[0, 100], [0, 0]]);
+a.equal(simplificar([[0, 50, 100], [0, 50, 0]])[0].length, 3);
+a.deepEqual(sanear([[[300, -5], [1, 2]], 'x', [[1], [2, 3]]]), [[[255, 0], [1, 2]], [[1], [2]]]);
+a.equal(sanear('lixo').length, 0); a.equal(sanear(Array(100).fill([[1], [1]])).length, 60);
+a.equal(reconheceu({ c: 'cat', p: 0.7 }, 'cat'), true); a.equal(reconheceu({ c: 'cat', p: 0.3 }, 'cat'), false); a.equal(reconheceu({ c: 'dog', p: 0.9 }, 'cat'), false);
+a.equal(pontos(0, 20000, true), 120); a.equal(pontos(19999, 20000, false), 10); a.equal(pontos(10000, 20000, false), 50);
+a.equal(pt('cat'), 'gato'); a.equal(pt('smiley face'), 'carinha feliz');
+a.equal(new Set(escolherPalavras(['a', 'b', 'c', 'd'], 3)).size, 3);
+a.deepEqual(resumo([{ ms: 3000 }, { ms: null }, { ms: 1000 }]), { total: 3, reconhecidos: 2, mediana: 2000 });
+a.equal(resumo([]).mediana, null);
+const img = rasterizar([[[0, 255], [0, 255]]]); a.equal(img.length, 784); a.ok(Math.max(...img) === 1); a.ok(img[0] === 0 || img[0] > 0);
+a.equal(Math.max(...rasterizar([])), 0);
+console.log('regras ok');

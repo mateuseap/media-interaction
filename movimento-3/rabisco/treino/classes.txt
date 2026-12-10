@@ -1,0 +1,40 @@
+cat
+dog
+house
+tree
+sun
+car
+fish
+flower
+bicycle
+airplane
+apple
+banana
+umbrella
+star
+moon
+clock
+eye
+key
+guitar
+coffee cup
+pizza
+snake
+mushroom
+smiley face
+cloud
+lightning
+crown
+ladder
+hat
+shoe
+bird
+butterfly
+strawberry
+television
+bed
+book
+rainbow
+ice cream
+hand
+skull
