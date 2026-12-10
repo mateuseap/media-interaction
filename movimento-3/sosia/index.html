@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14101f">
+<title>Sósia · quem é o clone?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14101f;--bg2:#1e1830;--card:#251d3b;--linha:#3a2f57;--txt:#f6f1ff;--mut:#b5a9d6;--rosa:#ff4fa3;--ciano:#33e1ff;--amar:#ffd84d;--verde:#4dffa6;--r:18px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);font-family:'Bricolage Grotesque',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(900px 500px at 10% -10%,#ff4fa333,transparent 60%),radial-gradient(800px 500px at 110% 10%,#33e1ff2b,transparent 60%),var(--bg);min-height:100dvh}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amar);outline-offset:3px}
+.app{max-width:560px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px 40px;display:grid;gap:16px}
+.logo{font-weight:800;font-size:44px;letter-spacing:-.04em;line-height:.9;margin:6px 0 0}
+.logo i{font-style:normal;background:linear-gradient(90deg,var(--rosa),var(--ciano));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:18px;line-height:1.4;margin:0}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:var(--r);padding:18px;display:grid;gap:12px}
+.card h2{margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.1}
+.card h3{margin:0;font-size:15px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.passos{margin:0;padding-left:22px;display:grid;gap:6px;color:var(--mut);font-size:16px}.passos b{color:var(--txt)}
+input[type=text],textarea{width:100%;background:var(--bg2);border:2px solid var(--linha);border-radius:12px;padding:12px 14px;font-size:18px;resize:none}
+input[type=text]:focus,textarea:focus{border-color:var(--ciano);outline:none}
+.campo{display:grid;gap:6px}.campo span{font-weight:600;font-size:16px}
+.check{display:flex;gap:10px;align-items:flex-start;color:var(--mut);font-size:15px}.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--rosa)}
+.btn{border:0;border-radius:14px;padding:15px 18px;font-weight:800;font-size:19px;background:linear-gradient(90deg,var(--rosa),#ff7a59);color:#1a0d16;box-shadow:0 6px 24px #ff4fa344}
+.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.5}
+.btn.sec{background:var(--bg2);color:var(--txt);border:2px solid var(--linha);box-shadow:none;font-weight:600}
+.aviso{color:var(--amar);min-height:1.2em;margin:0;font-size:15px}
+.mente{font-size:14px;color:var(--mut);background:var(--bg2);border:1px solid var(--linha);border-radius:999px;padding:8px 14px}
+.mente.ok{color:var(--verde);border-color:#4dffa655}.mente.sem{color:var(--amar);border-color:#ffd84d55}
+.grande-txt{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:0}
+.relogio{font-variant-numeric:tabular-nums;font-weight:800;color:var(--amar)}
+.ops-j{display:grid;gap:12px}
+.op-j{text-align:left;border:2px solid var(--linha);background:var(--bg2);border-radius:16px;padding:16px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;font-size:19px;line-height:1.35}
+.op-j b{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--ciano);color:#071a1f;font-size:22px}
+.op-j[data-voto=B] b{background:var(--rosa);color:#1a0d16}
+.op-j:active{border-color:var(--amar)}
+.pulsa{animation:pulsa 1.4s ease-in-out infinite}@keyframes pulsa{50%{opacity:.55}}
+.linha2{display:flex;gap:10px}.linha2 .btn{flex:1}
+.mini{font-size:14px;color:var(--mut);margin:0}
+/* telão */
+.modo-telao .app{display:none}
+.telao{height:100dvh;display:grid;grid-template-columns:1fr 400px;gap:0}
+.palco{padding:44px 56px;display:flex;flex-direction:column;justify-content:center;gap:22px;min-width:0}
+.palco .kick{font-size:26px;color:var(--mut)}.palco .kick b{color:var(--txt)}
+.palco .pergunta{font-size:clamp(40px,5vw,78px);line-height:1.02;letter-spacing:-.035em;margin:0;font-weight:800}
+.palco .pergunta.peq{font-size:clamp(28px,3vw,44px)}
+.palco .sub{font-size:24px;color:var(--mut);margin:0}
+.relogio.grande{font-size:96px;line-height:1}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.op{background:var(--card);border:3px solid var(--linha);border-radius:24px;padding:28px 30px;display:grid;gap:14px;align-content:start;position:relative;transition:transform .4s,border-color .4s,opacity .4s}
+.op .letra{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:36px;font-weight:800;background:var(--ciano);color:#071a1f}
+.op:nth-child(2) .letra{background:var(--rosa);color:#1a0d16}
+.op p{margin:0;font-size:clamp(24px,2.3vw,36px);line-height:1.25}
+.op .selo{font-size:22px;font-weight:800}
+.op.humano{border-color:var(--verde);transform:scale(1.02)}.op.humano .selo{color:var(--verde)}
+.op.clone{border-color:var(--rosa);opacity:.92}.op.clone .selo{color:var(--rosa)}
+.lobby h2{font-size:clamp(44px,5vw,80px);line-height:1;letter-spacing:-.04em;margin:0}.lobby p{font-size:26px;color:var(--mut)}
+.lado{background:#0f0c18cc;border-left:1px solid var(--linha);padding:22px;display:flex;flex-direction:column;gap:16px;overflow:auto}
+.entra{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center}
+#t-qr{width:130px!important;height:130px!important;border-radius:12px;background:#fff}
+#t-url{font-size:20px;font-weight:800;word-break:break-all}
+.bloco h3{margin:0 0 8px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:var(--bg2);border:1px solid var(--linha);border-radius:999px;padding:4px 10px;font-size:15px;color:var(--mut)}.chip.pronto{color:var(--txt)}.vazio{color:var(--mut)}
+.metrica{font-size:54px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--amar)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duas ol{margin:0;padding-left:20px;font-size:16px;display:grid;gap:3px}.duas li b{float:right;color:var(--amar)}
+#t-feed p{margin:0 0 6px;font-size:14px;color:var(--mut);border-left:3px solid var(--linha);padding-left:8px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}.ctrl .btn{padding:11px 14px;font-size:16px}
+@media(max-width:1100px){.telao{grid-template-columns:1fr 330px}.palco{padding:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header><h1 class="logo">s<i>ó</i>sia</h1></header>
+  <div id="mente" class="mente" hidden></div>
+
+  <section id="entrada" data-tela>
+    <div class="card">
+      <h2>Treine um clone seu. Depois tente desmascarar o dos outros.</h2>
+      <ol class="passos">
+        <li><b>Ensine</b> o seu jeito de escrever respondendo 4 perguntas.</li>
+        <li>Uma <b>IA neste aparelho</b> vira o seu clone. O treino não sai daqui.</li>
+        <li>Na sua vez, você e o clone respondem a mesma pergunta. A turma tenta achar <b>quem é você</b>.</li>
+        <li>Seu clone ganha ponto quando engana. Você ganha quando desmascara.</li>
+      </ol>
+      <input id="nome" type="text" maxlength="16" placeholder="Seu nome ou apelido" autocomplete="nickname">
+      <label class="check"><input id="usar-ia" type="checkbox" checked> Usar a IA deste aparelho (baixa ~400 MB no celular ou ~1 GB no computador na primeira vez; precisa de Chrome ou Edge recentes)</label>
+      <button id="entrar" class="btn">Criar meu clone</button>
+      <p id="aviso-entrada" class="aviso"></p>
+    </div>
+  </section>
+
+  <section id="treino" data-tela hidden>
+    <div class="card">
+      <h2>Como <span id="treino-nome"></span> escreve?</h2>
+      <p class="lead">Responda do seu jeito de verdade: gírias, kkkk, emoji, sem ponto final. É isso que o clone vai copiar. Fica só neste aparelho.</p>
+      <div id="treino-perguntas" style="display:grid;gap:14px"></div>
+      <button id="treinar" class="btn">Pronto, entrar na sala</button>
+      <p id="aviso-treino" class="aviso"></p>
+    </div>
+  </section>
+
+  <section id="espera" data-tela hidden>
+    <div class="card">
+      <h3>Na sala</h3>
+      <p class="grande-txt">Olhe o telão, <span id="espera-nome"></span>.</p>
+      <p class="lead">Quando for a sua vez, a pergunta aparece aqui. Nas outras rodadas, você vota.</p>
+      <p id="meus-pontos" class="mini"></p>
+      <button id="apagar" class="btn sec">Apagar meu clone</button>
+    </div>
+  </section>
+
+  <section id="vez" data-tela hidden>
+    <div class="card">
+      <h3>Sua vez · <span class="relogio"></span></h3>
+      <p id="vez-pergunta" class="grande-txt"></p>
+      <textarea id="minha" rows="3" maxlength="160" placeholder="Sua resposta, do seu jeito"></textarea>
+      <p id="clone-status" class="mini pulsa"></p>
+      <button id="enviar" class="btn">Enviar</button>
+    </div>
+  </section>
+
+  <section id="enviado" data-tela hidden>
+    <div class="card"><h3>Enviado</h3><p class="grande-txt">Agora a turma tenta descobrir qual é você.</p><p class="lead">Não entregue com a cara. 😶</p></div>
+  </section>
+
+  <section id="aguarda" data-tela hidden>
+    <div class="card"><h3>Rodada · <span class="relogio"></span></h3><p id="aguarda-pergunta" class="grande-txt"></p><p id="aguarda-texto" class="lead pulsa"></p></div>
+  </section>
+
+  <section id="votar" data-tela hidden>
+    <div class="card">
+      <h3><span id="votar-quem"></span> · <span class="relogio"></span></h3>
+      <p id="votar-pergunta" class="lead"></p>
+      <div class="ops-j">
+        <button class="op-j" data-voto="A"><b>A</b><span id="op-A"></span></button>
+        <button class="op-j" data-voto="B"><b>B</b><span id="op-B"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="votou" data-tela hidden>
+    <div class="card"><h3>Voto registrado</h3><p class="grande-txt">Espera a revelação no telão.</p></div>
+  </section>
+
+  <section id="revelado" data-tela hidden>
+    <div class="card">
+      <p id="rev-titulo" class="grande-txt"></p>
+      <p id="rev-texto" class="lead"></p>
+      <div id="assina" hidden>
+        <p class="grande-txt" style="font-size:22px">Você assinaria embaixo do que o seu clone escreveu?</p>
+        <div class="linha2"><button class="btn" data-assina="sim">Assinaria</button><button class="btn sec" data-assina="nao">Não sou eu</button></div>
+      </div>
+      <p id="assina-ok" class="mini" hidden>Resposta registrada. Olhe o telão.</p>
+    </div>
+  </section>
+</main>
+
+<section id="telao" data-tela class="telao" hidden>
+  <div id="t-palco" class="palco"></div>
+  <aside class="lado">
+    <div class="entra"><canvas id="t-qr"></canvas><div><div class="logo" style="font-size:40px">s<i>ó</i>sia</div><p class="mini">Entre pelo celular:</p><div id="t-url"></div></div></div>
+    <div class="bloco"><h3 id="t-n"></h3><div id="t-gente" class="chips"></div><p id="t-aviso" class="aviso"></p></div>
+    <div class="bloco"><h3>A turma acerta quem é humano</h3><div id="t-acerto" class="metrica">–</div><p id="t-acerto-ia" class="mini"></p></div>
+    <div class="bloco duas"><div><h3>Detetives</h3><ol id="t-detetives"></ol></div><div><h3>Sósias</h3><ol id="t-sosias"></ol></div></div>
+    <div class="bloco"><h3>Assinaria o próprio clone?</h3><div id="t-assina" style="font-size:22px;font-weight:800">–</div></div>
+    <div class="bloco ctrl"><button id="t-comecar" class="btn">Começar</button><button id="t-encerrar" class="btn sec">Encerrar</button><button id="t-baixar" class="btn sec">Baixar registro</button><label class="check" style="align-items:center"><input id="t-auto" type="checkbox" checked> rodadas seguidas</label></div>
+    <div class="bloco"><h3>Sala</h3><div id="t-feed"></div></div>
+  </aside>
+</section>
+<script type="module" src="app.js"></script>
+</body>
+</html>
