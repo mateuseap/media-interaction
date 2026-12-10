@@ -11,3 +11,10 @@ a.equal(t.memorias.length, 2); a.equal(t.golpes.length, 4); a.equal(t.golpes[3].
 a.equal(aprender(t, 'x', { nome: 'B', tipo: 'luz' }).golpes.length, 4);
 a.equal(dano({ nome: 'J', tipo: 'agua', poder: 20 }, 'fogo', () => 0.5).valor, 30);
 console.log('regras ok');
+import { adotar, obedece, vinculo } from './regras';
+a.equal(vinculo({ memorias: [], vitorias: 0 }), 25); a.equal(vinculo({ memorias: Array(20).fill('x'), vitorias: 9 }), 95);
+a.equal(obedece({ memorias: [], vitorias: 0 }, () => 0.2), true); a.equal(obedece({ memorias: [], vitorias: 0 }, () => 0.3), false);
+const filho = adotar({ formato: 'bicho-1', pet: { ...t, golpes: [...t.golpes.slice(0, 3), { nome: 'X', tipo: 'luz', poder: 999 }] } }, 'Ana', 'z');
+a.ok(filho); a.equal(filho!.dono, 'Ana'); a.equal(filho!.criador, 'p1'); a.equal(filho!.golpes[3].poder, 40); a.equal(filho!.memorias.length, 2);
+a.equal(adotar({ formato: 'outro' }, 'Ana', 'z'), null); a.equal(adotar({ formato: 'bicho-1', pet: { tipo: 'hack' } }, 'Ana', 'z'), null);
+console.log('vinculo e adocao ok');

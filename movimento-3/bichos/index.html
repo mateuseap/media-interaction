@@ -69,6 +69,34 @@ small{color:#6b6580}
 .caixa-b{margin:0 12px 12px;background:var(--papel);border:4px solid var(--borda);border-radius:12px;box-shadow:0 5px 0 var(--borda);padding:12px 16px;display:grid;gap:7px;min-height:130px}
 #b-texto{font-size:19px;font-weight:700}
 #b-motivo{font-size:14px;color:#4d475e}#b-motivo:empty{display:none}
+/* bond */
+.vinculo{height:10px;border:2px solid var(--borda);border-radius:6px;background:#eee;overflow:hidden}.vinculo i{display:block;height:100%;background:#e8473f;transition:width .5s}
+#f-vinculo,#f-criador{font-size:12px;color:#4d475e}#f-criador:empty{display:none}
+.arquivo{font-size:13px;text-align:center;color:#4d475e}.arquivo input{display:none}.arquivo span{text-decoration:underline;cursor:pointer}
+/* the question after each fight */
+#b-voz{border-top:2px dashed #c9bfa5;padding-top:8px;display:grid;gap:6px}#b-voz p{margin:0;font-weight:700;font-size:17px}
+#b-voz-opcoes{display:flex;gap:8px;flex-wrap:wrap}
+/* touch d-pad */
+#dpad{position:absolute;left:14px;bottom:14px;z-index:3;display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);gap:4px;touch-action:none;user-select:none;-webkit-user-select:none}
+#dpad button{border:3px solid var(--borda);border-radius:10px;background:#fff8e7cc;font-size:22px;padding:0;touch-action:none}#dpad button.on{background:var(--sol)}
+#dpad [data-dir=up]{grid-area:1/2}#dpad [data-dir=left]{grid-area:2/1}#dpad [data-dir=right]{grid-area:2/3}#dpad [data-dir=down]{grid-area:3/2}
+#perto{max-width:calc(100% - 24px);white-space:normal;text-align:center}
+@media(pointer:coarse){#perto{bottom:auto;top:56px}}
+/* telão */
+.telao{height:100%;display:grid;grid-template-columns:1fr 440px;background:var(--grama)}
+#t-game{position:relative;overflow:hidden;min-width:0}
+.t-lado{background:var(--papel);border-left:4px solid var(--borda);display:flex;flex-direction:column;overflow:auto}
+.t-entra{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.t-entra h1{margin:0;font-size:46px;line-height:.9;color:#e8473f;text-shadow:3px 3px 0 var(--borda)}
+#t-qr{border:3px solid var(--borda);border-radius:8px;width:150px;height:150px;image-rendering:pixelated}
+#t-url{font-size:20px;font-weight:700;word-break:break-all}
+.t-topo{display:flex;justify-content:space-between;gap:8px;font-weight:700}.t-topo span{background:var(--sol);border:3px solid var(--borda);border-radius:8px;padding:3px 10px}
+#t-placar{margin:0;padding-left:24px;font-size:17px}#t-placar li:first-child{font-weight:700}
+#t-luta{background:#eaf6ff}#t-luta-titulo{font-weight:700}#t-luta-texto{font-size:18px;font-weight:700}#t-luta-motivo{font-size:15px;color:#4d475e}
+.voto{display:grid;grid-template-columns:80px 1fr 30px;gap:8px;align-items:center;font-size:15px}
+.voto i{height:16px;border:2px solid var(--borda);border-radius:5px;background:linear-gradient(90deg,#e8473f var(--p),#fff var(--p))}
+.voto b{text-align:right}
+#t-feed{font-size:14px;display:grid;gap:5px}#t-feed p{margin:0;border-left:3px solid #d8cfb5;padding-left:7px}#t-feed p.forte{border-color:var(--sol);font-weight:600}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:860px){.jogo{grid-template-columns:1fr;grid-template-rows:62vh auto}.lado{border-left:0;border-top:4px solid var(--borda)}#visuais{grid-template-columns:repeat(4,1fr)}.lad canvas{width:112px;height:80px}.caixahp{width:200px}.plat{width:150px}}
 </style></head><body>
@@ -77,12 +105,13 @@ small{color:#6b6580}
 <ol class="passos"><li>Choque o ovo descrevendo o bicho.</li><li>Ensine coisas a ele: cada memória deixa o golpe especial mais forte.</li><li>Chegue perto do bicho de alguém e aperte E. Ele luta sozinho; você só grita dicas.</li><li>Quem tiver mais vitórias quando o relógio zerar é campeão.</li></ol>
 <input id="nome" maxlength="16" placeholder="Seu nome" autocomplete="nickname"><div id="visuais"></div>
 <input id="desc" maxlength="60" placeholder="Descreva o ovo: sapo que adora forró">
-<label><input id="usar-ia" type="checkbox"> Usar a IA deste computador (~1 GB na 1ª vez, precisa de WebGPU)</label>
-<button id="chocar" class="btn">Chocar o ovo</button><button id="voltar" class="btn claro" hidden></button><div id="aviso" style="text-align:center"></div></div></section>
+<label><input id="usar-ia" type="checkbox"> Usar a IA deste aparelho (~1 GB no computador, ~400 MB no celular, na 1ª vez; precisa de WebGPU)</label>
+<button id="chocar" class="btn">Chocar o ovo</button><button id="voltar" class="btn claro" hidden></button><label class="arquivo"><input id="adotar" type="file" accept=".json,application/json"><span>Recebeu um bicho de alguém? Traga o arquivo.</span></label><div id="aviso" style="text-align:center"></div></div></section>
 <main id="jogo" class="jogo" hidden>
 <section id="game">
 <div class="topo"><span id="estado"></span><span id="relogio"></span><span id="rede">conectando…</span></div>
 <div id="perto" hidden></div>
+<div id="dpad" hidden><button type="button" data-dir="up" aria-label="Cima">▲</button><button type="button" data-dir="left" aria-label="Esquerda">◀</button><button type="button" data-dir="right" aria-label="Direita">▶</button><button type="button" data-dir="down" aria-label="Baixo">▼</button></div>
 <section id="batalha" class="batalha" hidden>
 <div class="campo-b">
 <div class="lad op"><div class="caixahp"><div class="n"><span id="b-op-nome"></span><span id="b-op-tipo" class="tag"></span></div><small id="b-op-dono"></small><div class="barra"><i id="b-op-barra"></i></div><div id="b-op-hp" class="hp"></div></div><div class="plat"></div><canvas id="b-op-pet" width="84" height="60"></canvas></div>
@@ -90,15 +119,25 @@ small{color:#6b6580}
 </div>
 <div class="caixa-b"><div id="b-texto"></div><div id="b-motivo"></div>
 <div id="b-grito-linha" class="linha"><input id="b-grito" maxlength="80" placeholder="Grite uma dica: usa o Tsunami! / lembra do cuscuz!"><button id="b-gritar" class="btn">Gritar</button></div>
+<div id="b-voz" hidden><p id="b-voz-p"></p><div id="b-voz-opcoes"></div></div>
 <button id="b-fechar" class="btn" hidden>Voltar para a praça</button></div>
 </section>
 </section>
 <aside class="lado">
 <div class="bloco como"><h3>Como ganhar</h3><ol><li>Ensine seu bicho aqui embaixo.</li><li>Chegue perto de outro bicho e aperte <b>E</b>.</li><li>A IA do seu bicho escolhe os golpes. Você só grita.</li><li>Mais vitórias até o relógio zerar = campeão.</li></ol></div>
-<div class="bloco"><div class="ficha"><canvas id="f-pet" width="84" height="60"></canvas><div><h2 id="f-nome"></h2><span id="f-tipo" class="tag"></span> <small id="f-vit"></small></div></div><div id="f-mente"></div><div id="f-golpes"></div></div>
+<div class="bloco"><div class="ficha"><canvas id="f-pet" width="84" height="60"></canvas><div><h2 id="f-nome"></h2><span id="f-tipo" class="tag"></span> <small id="f-vit"></small></div></div><div id="f-criador"></div><div id="f-mente"></div><div class="vinculo"><i id="f-vinculo-barra"></i></div><div id="f-vinculo"></div><div id="f-golpes"></div></div>
 <div class="bloco"><h3>Ensinar (fica só neste computador)</h3><div class="linha"><input id="memoria" maxlength="120" placeholder="eu amo cuscuz no café"><button id="ensinar" class="btn">Ensinar</button></div><div id="f-resposta"></div><small id="f-proximo"></small><div id="f-mem"></div></div>
-<div class="bloco"><h3>Placar do torneio</h3><ol id="placar"></ol><div class="linha"><button id="guardar" class="btn claro"></button><button id="apagar" class="btn perigo">Apagar</button></div></div>
+<div class="bloco"><h3>Placar do torneio</h3><ol id="placar"></ol><div class="linha"><button id="guardar" class="btn claro"></button><button id="apagar" class="btn perigo">Apagar</button></div><button id="exportar" class="btn claro">Passar o bicho adiante (arquivo)</button></div>
 <div class="bloco" style="border:0"><h3>Praça</h3><div id="feed"></div></div>
+</aside></main>
+<main id="telao" class="telao" hidden><section id="t-game"></section><aside class="t-lado">
+<div class="bloco t-entra"><canvas id="t-qr"></canvas><div><h1>BICHOS</h1><p style="margin:6px 0 0">Entre pelo celular ou computador:</p><div id="t-url"></div></div></div>
+<div class="bloco"><div class="t-topo"><span id="t-relogio">Torneio</span><span id="t-rede">conectando…</span></div></div>
+<div class="bloco"><h3>Placar</h3><ol id="t-placar"></ol></div>
+<div id="t-luta" class="bloco" hidden><h3>Luta agora</h3><div id="t-luta-titulo"></div><div id="t-luta-texto"></div><div id="t-luta-motivo"></div></div>
+<div class="bloco"><h3>De quem foi a vitória? <small id="t-ganhou-n"></small></h3><div id="t-ganhou"></div><h3>De quem foi a derrota? <small id="t-perdeu-n"></small></h3><div id="t-perdeu"></div></div>
+<div class="bloco"><div class="linha"><button id="t-novo" class="btn">Novo torneio</button><button id="t-baixar" class="btn claro">Baixar registro</button></div></div>
+<div class="bloco" style="border:0"><h3>Praça</h3><div id="t-feed"></div></div>
 </aside></main>
 <div id="fim" class="entrada" style="position:fixed;inset:0;z-index:20;background:#1d1a2bcc" hidden><div class="cartao"><h1 id="fim-titulo" style="font-size:40px"></h1><p id="fim-texto"></p><ol id="fim-lista" class="passos"></ol><button id="novo-torneio" class="btn">Novo torneio</button></div></div>
 <script type="module" src="app.js"></script></body></html>

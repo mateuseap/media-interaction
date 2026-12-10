@@ -6,7 +6,8 @@ import { IDLE_INPUT, TILE_SIZE, stepPlayer, type MovementInput, type Position } 
 import { PlayerSprite } from './pixelhub/game/PlayerSprite';
 import { createAvatarTextures } from './pixelhub/game/textures';
 import { SPAWNS, VILA, VISUAIS, cabeca, corpos, desenharVisual, montarVila } from './vila';
-import { aprender, dano, eficacia, nascer, petDaIA, TIPOS, type Golpe, type Pet, type Tipo } from './regras';
+import QRCode from 'qrcode';
+import { adotar, aprender, dano, eficacia, nascer, obedece, petDaIA, TIPOS, vinculo, type Golpe, type Pet, type Tipo } from './regras';
 import { COR_TIPO, textura } from './sprites';
 
 const $ = <T extends HTMLElement>(x: string) => document.getElementById(x) as T;
@@ -16,6 +17,10 @@ const MIN = Math.max(2, Math.min(30, +(PARAMS.get('min') || 6)));
 const BASE = `bichos-cin0055-v3/${SALA}`;
 const ID = (() => { try { const v = localStorage.getItem('bichos_id') || crypto.randomUUID().slice(0, 8); localStorage.setItem('bichos_id', v); return v; } catch { return crypto.randomUUID().slice(0, 8); } })();
 const PERTO = 80, RECARGA = 8000;
+// ?telao opens the projector view: whole plaza, live fights, QR to join, and the class's answers.
+const TELAO = PARAMS.has('telao');
+const TOQUE = matchMedia('(pointer: coarse)').matches;
+const MODELO = TOQUE ? 'Qwen2.5-0.5B-Instruct' : 'Qwen2.5-1.5B-Instruct';
 const hash = (s: string) => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
 const hex = (n: number) => '#' + n.toString(16).padStart(6, '0');
 const limpa = (x: unknown, n: number) => String(x ?? '').replace(/[<>]/g, '').trim().slice(0, n);
@@ -41,7 +46,7 @@ async function ia() {
   if (!$<HTMLInputElement>('usar-ia').checked) return null;
   const gpu = (navigator as any).gpu, ad = gpu && (await gpu.requestAdapter().catch(() => null)); if (!ad) return null;
   const w = await import(/* @vite-ignore */ 'https://esm.run/@mlc-ai/web-llm@0.2.79' as string);
-  motor = await w.CreateMLCEngine(`Qwen2.5-1.5B-Instruct-${ad.features.has('shader-f16') ? 'q4f16_1' : 'q4f32_1'}-MLC`, { initProgressCallback: (x: { text: string }) => { $('aviso').textContent = `Baixando a mente: ${x.text.slice(0, 60)}`; } });
+  motor = await w.CreateMLCEngine(`${MODELO}-${ad.features.has('shader-f16') ? 'q4f16_1' : 'q4f32_1'}-MLC`, { initProgressCallback: (x: { text: string }) => { $('aviso').textContent = `Baixando a mente: ${x.text.slice(0, 60)}`; if (meuPet) $('f-mente').textContent = `⏳ Baixando a mente: ${x.text.slice(0, 40)}`; } });
   iaPronta = true; ficha();
   return motor;
 }
@@ -58,12 +63,14 @@ class Praca extends Phaser.Scene {
     createAvatarTextures(this); corpos(this); montarVila(this);
     this.cameras.main.setBounds(0, 0, VILA.width * TILE_SIZE, VILA.height * TILE_SIZE).setBackgroundColor('#4b8441').setRoundPixels(true);
     const kb = this.input.keyboard; if (kb) { kb.disableGlobalCapture(); this.keys = kb.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E', false) as any; }
+    if (TELAO) { this.ajustar(); this.scale.on('resize', () => this.ajustar()); this.pronta = true; return; }
     const [sx, sy] = SPAWNS[hash(ID) % SPAWNS.length]; this.pos = { x: sx * TILE_SIZE + 16, y: sy * TILE_SIZE + 16 }; this.petPos = { x: this.pos.x + 24, y: this.pos.y + 10 };
     this.pronta = true; this.cameras.main.startFollow(this.dono(ID, nome, visual, this.pos).container, true, 0.12, 0.12);
     ficha();
   }
+  ajustar() { const w = VILA.width * TILE_SIZE, h = VILA.height * TILE_SIZE, cam = this.cameras.main; cam.setZoom(Math.min(this.scale.width / w, this.scale.height / h)); cam.centerOn(w / 2, h / 2); }
   livre() { const a = document.activeElement; return !(a instanceof HTMLInputElement); }
-  lerInput(): MovementInput { if (!this.livre() || lutando) return IDLE_INPUT; const d = (k: string) => this.keys[k]?.isDown === true; return { up: d('W') || d('UP'), down: d('S') || d('DOWN'), left: d('A') || d('LEFT'), right: d('D') || d('RIGHT') }; }
+  lerInput(): MovementInput { if (!this.livre() || lutando) return IDLE_INPUT; const d = (k: string) => this.keys[k]?.isDown === true; return { up: d('W') || d('UP') || toque.up, down: d('S') || d('DOWN') || toque.down, left: d('A') || d('LEFT') || toque.left, right: d('D') || d('RIGHT') || toque.right }; }
   dono(id: string, n: string, v: number, p: Position) {
     let s = this.donos.get(id); if (s) return s;
     const vis = VISUAIS[v] || VISUAIS[0];
@@ -86,11 +93,22 @@ class Praca extends Phaser.Scene {
   }
   update(time: number, dt: number) {
     if (!this.pronta) return;
+    if (TELAO) { this.outros(time, dt); return; }
     const inp = this.lerInput(), anda = inp.up || inp.down || inp.left || inp.right;
     if (anda) this.pos = stepPlayer(VILA, this.pos, inp, dt);
     if (!guardado) { const dx = this.pos.x - this.petPos.x, dy = this.pos.y - this.petPos.y, d = Math.hypot(dx, dy); if (d > 30) { const k = Math.min(1, (d - 26) / d) * Math.min(1, dt * 0.006); this.petPos.x += dx * k; this.petPos.y += dy * k; } }
     const eu = this.donos.get(ID)!; eu.setPosition(this.pos.x, this.pos.y); eu.updateWalk(time, anda);
     if (meuPet) this.pet(ID, { ...meuPet, cor }, this.petPos).setPosition(this.petPos.x, this.petPos.y).setVisible(!guardado);
+    this.outros(time, dt);
+    // nearest pet you can challenge
+    alvoPerto = null; let melhor = PERTO;
+    if (!lutando && !guardado) for (const g of gente.values()) { if (g.pet.guardado) continue; const d = Math.hypot(g.pet.px - this.pos.x, g.pet.py - this.pos.y); if (d < melhor) { melhor = d; alvoPerto = g; } }
+    $('perto').textContent = alvoPerto ? `${TOQUE ? 'Toque aqui' : 'Aperte E'} para desafiar ${alvoPerto.pet.nome} (de ${alvoPerto.dono})` : '';
+    $('perto').hidden = !alvoPerto;
+    if (alvoPerto && this.livre() && Phaser.Input.Keyboard.JustDown(this.keys.E)) desafiar(alvoPerto);
+    if (time - this.ultimo > 120) { this.ultimo = time; enviarPos(); }
+  }
+  outros(time: number, dt: number) {
     const k = 1 - Math.exp(-dt * 0.01);
     for (const [id, g] of gente) {
       const s = this.dono(id, g.dono, g.visual, g);
@@ -98,15 +116,9 @@ class Praca extends Phaser.Scene {
       const c = this.pet(id, g.pet, { x: g.pet.px, y: g.pet.py }); c.setPosition(Phaser.Math.Linear(c.x, g.pet.px, k), Phaser.Math.Linear(c.y, g.pet.py, k)).setVisible(!g.pet.guardado);
     }
     const q = Math.floor(time / 260) % 2; for (const c of this.pets.values()) { const ks = c.getData('k') as string[]; (c.getData('img') as Phaser.GameObjects.Image).setTexture(ks[q]); }
-    // nearest pet you can challenge
-    alvoPerto = null; let melhor = PERTO;
-    if (!lutando && !guardado) for (const g of gente.values()) { if (g.pet.guardado) continue; const d = Math.hypot(g.pet.px - this.pos.x, g.pet.py - this.pos.y); if (d < melhor) { melhor = d; alvoPerto = g; } }
-    $('perto').textContent = alvoPerto ? `Aperte E para desafiar ${alvoPerto.pet.nome} (de ${alvoPerto.dono})` : '';
-    $('perto').hidden = !alvoPerto;
-    if (alvoPerto && this.livre() && Phaser.Input.Keyboard.JustDown(this.keys.E)) desafiar(alvoPerto);
-    if (time - this.ultimo > 120) { this.ultimo = time; enviarPos(); }
   }
 }
+const toque = { up: false, down: false, left: false, right: false };
 
 // ---------- network ----------
 function enviarPos() {
@@ -115,7 +127,7 @@ function enviarPos() {
 }
 function conectar() {
   cliente = mqtt.connect('wss://broker.emqx.io:8084/mqtt', { clientId: `bichos-${ID}-${Math.random().toString(16).slice(2, 6)}`, reconnectPeriod: 1500, will: { topic: `${BASE}/sai`, payload: JSON.stringify({ id: ID }) } });
-  cliente.on('connect', () => { cliente.subscribe(`${BASE}/#`); $('rede').textContent = `sala ${SALA}`; setTimeout(() => { if (!torneio) novoTorneio(); }, 1800); });
+  cliente.on('connect', () => { cliente.subscribe(`${BASE}/#`); $(TELAO ? 't-rede' : 'rede').textContent = `sala ${SALA}`; setTimeout(() => { if (!torneio) novoTorneio(); }, 1800); });
   cliente.on('message', (t, b) => {
     let d: any; try { d = JSON.parse(b.toString()); } catch { return; }
     const sub = t.slice(BASE.length + 1);
@@ -123,8 +135,10 @@ function conectar() {
     else if (sub === 'sai' && d?.id) tirar(d.id);
     else if (sub === 'torneio' && d?.id && Number.isFinite(d.fim)) { torneio = { id: String(d.id), fim: Number(d.fim) }; if (pontosDe !== torneio.id) { pontos = 0; pontosDe = torneio.id; salvar(); } $('fim').hidden = true; placar(); }
     else if (sub === `luta/${ID}`) void receberLuta(d);
+    else if (TELAO && sub.startsWith('luta/')) telaoLuta(d);
+    else if (sub === 'voz' && d?.resp && TELAO) telaoVoz(d);
     else if (sub === 'anima' && d?.atk && !lutando) cena?.golpe(d.atk, d.def, d.tipo);
-    else if (sub === 'feed' && d?.t) feed(limpa(d.t, 140), !!d.forte);
+    else if (sub === 'feed' && d?.t) { feed(limpa(d.t, 140), !!d.forte); anotar({ tipo: 'feed', t: limpa(d.t, 140) }); }
   });
 }
 function tirar(id: string) { gente.delete(id); const s: any = cena?.donos.get(id); s?.destroy?.(); cena?.donos.delete(id); cena?.pets.get(id)?.destroy(); cena?.pets.delete(id); placar(); }
@@ -135,14 +149,14 @@ function novoTorneio() { pub('torneio', { id: crypto.randomUUID().slice(0, 8), f
 setInterval(() => {
   if (!torneio) return;
   const s = Math.max(0, Math.round((torneio.fim - Date.now()) / 1000));
-  $('relogio').textContent = s ? `Torneio ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : 'Torneio encerrado';
-  if (!s && mostrouFim !== torneio.id && !lutando) { mostrouFim = torneio.id; fimTorneio(); }
+  $(TELAO ? 't-relogio' : 'relogio').textContent = s ? `Torneio ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : 'Torneio encerrado';
+  if (!s && mostrouFim !== torneio.id && !lutando) { mostrouFim = torneio.id; if (TELAO) anotar({ tipo: 'fim-torneio', ranking: ranking() }); fimTorneio(); }
 }, 1000);
 function ranking() {
   const tid = torneio?.id ?? '';
   return [...(meuPet ? [{ nome: meuPet.nome, dono: `${nome} (você)`, v: pontosDe === tid ? pontos : 0, eu: true }] : []), ...[...gente.values()].map((g) => ({ nome: g.pet.nome, dono: g.dono, v: g.pet.torneio === tid ? g.pet.pontos : 0, eu: false }))].sort((a, b) => b.v - a.v);
 }
-function placar() { $('placar').innerHTML = ''; for (const l of ranking()) { const li = document.createElement('li'); li.textContent = `${l.nome} · ${l.dono} · ${l.v} vitória${l.v === 1 ? '' : 's'}`; if (l.eu) li.className = 'eu'; $('placar').append(li); } }
+function placar() { const ol = $(TELAO ? 't-placar' : 'placar'); ol.innerHTML = ''; for (const l of ranking()) { const li = document.createElement('li'); li.textContent = `${l.nome} · ${l.dono} · ${l.v} vitória${l.v === 1 ? '' : 's'}`; if (l.eu) li.className = 'eu'; ol.append(li); } }
 function fimTorneio() {
   const r = ranking(), c = r[0];
   $('fim-titulo').textContent = c && c.v > 0 ? `${c.nome} é campeão!` : 'Ninguém venceu desta vez';
@@ -158,12 +172,14 @@ async function escolher(p: Pet, alvo: { nome: string; tipo: Tipo }): Promise<Esc
   const grito = dica.toLowerCase(); dica = '';
   const pedido = grito ? p.golpes.findIndex((g) => palavras(g.nome).some((w) => grito.includes(w))) : -1;
   const lembrou = !!grito && p.memorias.some((m) => palavras(m).some((w) => grito.includes(w)));
-  const x = await json(`Você é ${p.nome}, um bicho de batalha do tipo ${p.tipo}. Seu dono te ensinou: ${p.memorias.join('; ') || 'nada ainda'}. ${grito ? `Seu dono grita agora: "${grito}".` : ''} Seus golpes: ${p.golpes.map((g, i) => `${i}=${g.nome} (${g.tipo}, poder ${g.poder})`).join(', ')}. Oponente: ${alvo.nome}, tipo ${alvo.tipo}. Regras: água vence fogo, fogo vence planta, planta vence água, raio vence água, sombra e luz vencem uma à outra. Escolha o golpe. Só JSON: {"golpe":0,"motivo":"até 10 palavras","fala":"grito curto e engraçado"}`);
-  const i = Number(x?.golpe), usouIa = !!x && Number.isInteger(i) && i >= 0 && i < p.golpes.length;
+  const topa = pedido >= 0 && obedece(p), vin = vinculo(p);
+  const x = await json(`Você é ${p.nome}, um bicho de batalha do tipo ${p.tipo}. Seu dono te ensinou: ${p.memorias.join('; ') || 'nada ainda'}. ${grito ? `Seu dono grita agora: "${grito}". Sua confiança no dono é ${vin} de 100. ${pedido >= 0 ? (topa ? `Você decide obedecer e usar o golpe ${pedido}.` : `Hoje você não confia o bastante e NÃO usa o golpe ${pedido}.`) : ''}` : ''} Seus golpes: ${p.golpes.map((g, i) => `${i}=${g.nome} (${g.tipo}, poder ${g.poder})`).join(', ')}. Oponente: ${alvo.nome}, tipo ${alvo.tipo}. Regras: água vence fogo, fogo vence planta, planta vence água, raio vence água, sombra e luz vencem uma à outra. Escolha o golpe. Só JSON: {"golpe":0,"motivo":"até 10 palavras","fala":"grito curto e engraçado"}`);
+  let i = Number(x?.golpe); const usouIa = !!x && Number.isInteger(i) && i >= 0 && i < p.golpes.length;
+  if (usouIa && pedido >= 0) i = topa ? pedido : i === pedido ? (pedido + 1) % p.golpes.length : i;
   const melhor = p.golpes.reduce((b, g, j) => (g.poder * eficacia(g.tipo, alvo.tipo) > p.golpes[b].poder * eficacia(p.golpes[b].tipo, alvo.tipo) ? j : b), 0);
-  const idx = usouIa ? i : pedido >= 0 ? pedido : melhor, g = p.golpes[idx], ef = eficacia(g.tipo, alvo.tipo);
-  const motivo = (usouIa && limpa(x.motivo, 80)) || (pedido >= 0 ? `o dono pediu ${g.nome}` : ef > 1 ? `${g.tipo} é forte contra ${alvo.tipo}` : `${g.nome} era o golpe mais forte`);
-  return { g: lembrou ? { ...g, poder: g.poder + 8 } : g, fala: (usouIa && limpa(x.fala, 70)) || (lembrou ? 'Eu lembro disso!' : `${g.nome}!`), motivo, ia: usouIa, obedeceu: pedido >= 0 ? idx === pedido : null, lembrou };
+  const idx = usouIa ? i : topa ? pedido : pedido === melhor ? (melhor + 1) % p.golpes.length : melhor, g = p.golpes[idx], ef = eficacia(g.tipo, alvo.tipo);
+  const motivo = (usouIa && limpa(x.motivo, 80)) || (pedido >= 0 ? (topa ? `o dono pediu ${g.nome}` : `ainda não confia o bastante no dono (vínculo ${vin}%)`) : ef > 1 ? `${g.tipo} é forte contra ${alvo.tipo}` : `${g.nome} era o golpe mais forte`);
+  return { g: lembrou ? { ...g, poder: g.poder + 8 } : g, fala: (usouIa && limpa(x.fala, 70)) || (lembrou ? 'Eu lembro disso!' : pedido >= 0 && !topa ? 'Faço do meu jeito!' : `${g.nome}!`), motivo, ia: usouIa, obedeceu: pedido >= 0 ? idx === pedido : null, lembrou };
 }
 function resumo(): Resumo { return { id: ID, dono: nome, nome: meuPet!.nome, tipo: meuPet!.tipo, cor, hpMax: meuPet!.hpMax }; }
 function desafiar(g: Gente) {
@@ -237,18 +253,72 @@ function mostrar(e: any) {
     caixa(ganhei ? `${e.nome} venceu! +1 no torneio.` : `${e.nome} venceu. Seu bicho desmaiou.`, ganhei ? 'Ensine mais coisas para ele ficar ainda mais forte.' : 'Ensine coisas novas: cada memória deixa o golpe especial mais forte.');
     if (ganhei && meuPet) { meuPet.vitorias++; if (pontosDe === torneio?.id) pontos++; salvar(); ficha(); }
     lutando = false; $('b-fechar').hidden = false; $('b-grito-linha').hidden = true; enviarPos(); placar();
-    setTimeout(() => { if (!lutando) fechar(); }, 6000);
+    perguntar(ganhei);
   }
 }
-function fechar() { $('batalha').hidden = true; lados = null; }
+function fechar() { $('batalha').hidden = true; $('b-voz').hidden = true; lados = null; }
+// The experiment's question, asked right after each fight: whose win, whose loss?
+const OPCOES = { ganhou: [['eu', 'Minha'], ['bicho', 'Do bicho'], ['nos', 'Nossa']], perdeu: [['eu', 'Minha'], ['bicho', 'Do bicho'], ['azar', 'Do azar']] } as const;
+let fechaEm: ReturnType<typeof setTimeout> | undefined;
+function perguntar(ganhou: boolean) {
+  $('b-voz-p').textContent = ganhou ? 'De quem foi essa vitória?' : 'De quem foi essa derrota?';
+  const box = $('b-voz-opcoes'); box.innerHTML = '';
+  for (const [k, t] of OPCOES[ganhou ? 'ganhou' : 'perdeu']) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn claro'; b.textContent = t;
+    b.onclick = () => { pub('voz', { id: ID, dono: nome, pet: meuPet?.nome, ganhou, resp: k, ia: iaPronta, vinculo: meuPet ? vinculo(meuPet) : 0, torneio: torneio?.id ?? '', t: Date.now() }); $('b-voz').hidden = true; clearTimeout(fechaEm); fechaEm = setTimeout(() => { if (!lutando) fechar(); }, 1500); };
+    box.append(b);
+  }
+  $('b-voz').hidden = false; clearTimeout(fechaEm); fechaEm = setTimeout(() => { if (!lutando) fechar(); }, 15000);
+}
+
+// ---------- telão (projector view) ----------
+const registro: unknown[] = [];
+function anotar(e: Record<string, unknown>) { if (TELAO) registro.push({ ...e, em: new Date().toISOString() }); }
+const votos = { ganhou: { eu: 0, bicho: 0, nos: 0 } as Record<string, number>, perdeu: { eu: 0, bicho: 0, azar: 0 } as Record<string, number> };
+const vistos = new Set<string>();
+function telaoVoz(d: any) {
+  const lado = d.ganhou ? 'ganhou' : 'perdeu', k = String(d.resp), chave = `${d.id}-${d.t}`;
+  if (!(k in votos[lado]) || vistos.has(chave)) return; vistos.add(chave); votos[lado][k]++;
+  anotar({ tipo: 'voz', dono: limpa(d.dono, 16), pet: limpa(d.pet, 14), ganhou: !!d.ganhou, resp: k, ia: !!d.ia, vinculo: Number(d.vinculo) || 0 });
+  barras();
+}
+function barras() {
+  for (const lado of ['ganhou', 'perdeu'] as const) {
+    const v = votos[lado], tot = Object.values(v).reduce((a, b) => a + b, 0), box = $(`t-${lado}`); box.innerHTML = '';
+    for (const [k, t] of OPCOES[lado]) { const n = v[k], p = tot ? Math.round((n / tot) * 100) : 0; const row = document.createElement('div'); row.className = 'voto'; row.innerHTML = `<span>${t}</span><i style="--p:${p}%"></i><b>${n}</b>`; box.append(row); }
+    $(`t-${lado}-n`).textContent = tot ? `${tot} resposta${tot === 1 ? '' : 's'}` : 'ninguém respondeu ainda';
+  }
+}
+let lutaTelao: { a: Resumo; b: Resumo } | null = null;
+function telaoLuta(d: any) {
+  if (d.tipo === 'inicio' && d.a && d.b) { lutaTelao = { a: d.a, b: d.b }; $('t-luta').hidden = false; $('t-luta-titulo').textContent = `${limpa(d.a.nome, 14)} (${limpa(d.a.dono, 16)}) contra ${limpa(d.b.nome, 14)} (${limpa(d.b.dono, 16)})`; $('t-luta-texto').textContent = 'A luta começou. Cada bicho decide no computador do próprio dono.'; $('t-luta-motivo').textContent = ''; anotar({ tipo: 'luta', a: d.a.dono, b: d.b.dono }); }
+  else if (d.tipo === 'golpe' && lutaTelao) {
+    $('t-luta-texto').textContent = `${limpa(d.nome, 14)} usou ${limpa(d.golpe?.nome, 18)}! "${limpa(d.fala, 70)}" (-${Number(d.valor) || 0})`;
+    $('t-luta-motivo').textContent = `${d.ia ? '🧠 IA local' : '⚙️ Regra'} no computador de ${limpa(d.dono, 16)}: ${limpa(d.motivo, 80)}.${d.obedeceu === true ? ' Obedeceu ao grito.' : d.obedeceu === false ? ' Ignorou o grito do dono!' : ''}`;
+    anotar({ tipo: 'golpe', quem: limpa(d.dono, 16), golpe: limpa(d.golpe?.nome, 18), ia: !!d.ia, obedeceu: d.obedeceu ?? null, lembrou: !!d.lembrou, motivo: limpa(d.motivo, 80) });
+  } else if (d.tipo === 'fim' && lutaTelao) { $('t-luta-texto').textContent = `${limpa(d.nome, 14)}, de ${limpa(d.dono, 16)}, venceu!`; $('t-luta-motivo').textContent = 'Agora os donos respondem: de quem foi?'; anotar({ tipo: 'vitoria', dono: limpa(d.dono, 16) }); lutaTelao = null; }
+}
+async function abrirTelao() {
+  document.body.classList.add('modo-telao'); $('entrada').hidden = true; $('telao').hidden = false;
+  const url = `${location.origin}${location.pathname}${SALA === 'aula' ? '' : `?sala=${SALA}`}`;
+  $('t-url').textContent = url.replace(/^https?:\/\//, ''); await QRCode.toCanvas($<HTMLCanvasElement>('t-qr'), url, { width: 220, margin: 1 });
+  barras(); conectar(); await document.fonts.load('12px "Pixelify Sans"').catch(() => {});
+  cena = new Praca(); const pai = $('t-game');
+  const game = new Phaser.Game({ type: Phaser.AUTO, parent: 't-game', banner: false, pixelArt: true, scale: { mode: Phaser.Scale.RESIZE, width: pai.clientWidth, height: pai.clientHeight }, scene: cena });
+  void game;
+  $('t-novo').onclick = () => { $('fim').hidden = true; novoTorneio(); };
+  $('t-baixar').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ sala: SALA, votos, registro }, null, 2)], { type: 'application/json' })); a.download = `bichos-${SALA}-${new Date().toISOString().slice(0, 16).replace(':', 'h')}.json`; a.click(); };
+}
 
 // ---------- panel ----------
-function feed(t: string, forte = false) { const p = document.createElement('p'); p.textContent = t; if (forte) p.className = 'forte'; const f = $('feed'); f.prepend(p); while (f.children.length > 30) f.lastChild?.remove(); }
+function feed(t: string, forte = false) { const p = document.createElement('p'); p.textContent = t; if (forte) p.className = 'forte'; const f = $(TELAO ? 't-feed' : 'feed'); f.prepend(p); while (f.children.length > 30) f.lastChild?.remove(); }
 function ficha() {
   if (!meuPet || !cena?.pronta) return;
   pintarPet($('f-pet'), resumo());
   $('f-nome').textContent = meuPet.nome; $('f-tipo').textContent = meuPet.tipo; $('f-tipo').style.background = hex(COR_TIPO[meuPet.tipo]);
   $('f-vit').textContent = `${meuPet.vitorias} vitória${meuPet.vitorias === 1 ? '' : 's'} no total`;
+  const vin = vinculo(meuPet); $('f-vinculo').textContent = `Vínculo ${vin}%: chance de obedecer ao seu grito. Sobe com o que você ensina e com as vitórias.`; $<HTMLElement>('f-vinculo-barra').style.width = `${vin}%`;
+  $('f-criador').textContent = meuPet.criador ? `Criado por ${meuPet.criador}, agora com você.` : '';
   $('f-mente').textContent = iaPronta ? '🧠 Mente: IA rodando neste computador' : '⚙️ Mente: regras simples (IA desligada)';
   $('f-golpes').innerHTML = ''; for (const g of meuPet.golpes) { const s = document.createElement('span'); s.className = 'tag'; s.style.background = hex(COR_TIPO[g.tipo]); s.textContent = `${g.nome} · ${g.poder}`; $('f-golpes').append(s); }
   const n = meuPet.memorias.length;
@@ -271,7 +341,7 @@ async function entrar() {
   const tam = () => ({ width: Math.max(160, Math.floor(pai.clientWidth / 2)), height: Math.max(120, Math.floor(pai.clientHeight / 2)) });
   const game = new Phaser.Game({ type: Phaser.AUTO, parent: 'game', banner: false, pixelArt: true, scale: { mode: Phaser.Scale.NONE, zoom: 2, ...tam() }, scene: cena });
   addEventListener('resize', () => { const t = tam(); game.scale.resize(t.width, t.height); });
-  estado('Ande com WASD. Clique no mapa para voltar a andar depois de digitar.');
+  estado(TOQUE ? 'Ande com as setas na tela.' : 'Ande com WASD. Clique no mapa para voltar a andar depois de digitar.');
   feed(`${meuPet!.nome} chegou na praça com ${nome}.`, true);
   if ($<HTMLInputElement>('usar-ia').checked) void ia();
 }
@@ -302,6 +372,28 @@ $('b-fechar').onclick = fechar;
 $('guardar').onclick = () => { guardado = !guardado; if (!guardado && cena) cena.petPos = { x: cena.pos.x + 20, y: cena.pos.y + 8 }; ficha(); enviarPos(); };
 $('apagar').onclick = () => { if (!confirm('Apagar seu bicho? Ele só existe neste computador. Não tem volta.')) return; try { localStorage.removeItem('bichos_pet3'); } catch { /* */ } pub(`gente/${ID}`, '', true); location.reload(); };
 $('perto').onclick = () => { if (alvoPerto) desafiar(alvoPerto); };
+// Passing the pet on: a file with its memories. The copy here is deleted, so there is only one.
+$('exportar').onclick = () => {
+  if (!meuPet || !confirm(`Passar ${meuPet.nome} adiante? Ele sai deste computador e vai num arquivo, com tudo o que você ensinou.`)) return;
+  const pet = { ...meuPet, criador: meuPet.criador || meuPet.dono };
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ formato: 'bicho-1', pet }, null, 2)], { type: 'application/json' })); a.download = `${meuPet.nome.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'bicho'}.bicho.json`; a.click();
+  pub('feed', { t: `${nome} passou ${meuPet.nome} adiante.`, forte: true });
+  try { localStorage.removeItem('bichos_pet3'); } catch { /* */ } pub(`gente/${ID}`, '', true); setTimeout(() => location.reload(), 600);
+};
+$('adotar').onchange = async () => {
+  const arq = $<HTMLInputElement>('adotar').files?.[0]; if (!arq) return;
+  nome = limpa($<HTMLInputElement>('nome').value, 16); if (!nome) { $('aviso').textContent = 'Escreva seu nome antes de trazer o bicho.'; $<HTMLInputElement>('adotar').value = ''; return; }
+  let p: Pet | null = null; try { p = adotar(JSON.parse(await arq.text()), nome, ID); } catch { /* invalid file */ }
+  if (!p) { $('aviso').textContent = 'Esse arquivo não é um bicho.'; return; }
+  meuPet = p; cor = COR_TIPO[p.tipo]; pontos = 0; salvar(); await entrar();
+  if (p.criador) pub('feed', { t: `${nome} adotou ${p.nome}, criado por ${p.criador}.`, forte: true });
+};
+// Touch: a d-pad on phones and tablets
+for (const b of document.querySelectorAll<HTMLButtonElement>('#dpad [data-dir]')) {
+  const dir = b.dataset.dir as keyof typeof toque, on = (v: boolean) => (e: Event) => { e.preventDefault(); toque[dir] = v; b.classList.toggle('on', v); };
+  b.addEventListener('pointerdown', on(true)); for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(ev, on(false));
+}
+if (TOQUE) $('dpad').hidden = false;
 $('novo-torneio').onclick = () => { $('fim').hidden = true; novoTorneio(); };
 // clicking the map hands the keyboard back to walking
 $('game').addEventListener('pointerdown', (e) => { if ((e.target as HTMLElement).closest('input,button')) return; (document.activeElement as HTMLElement | null)?.blur(); });
@@ -309,3 +401,4 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') (document.activeEle
 addEventListener('pagehide', () => pub('sai', { id: ID }));
 (window as any).__ir = (x: number, y: number) => { if (cena) { cena.pos = { x, y }; cena.petPos = { x: x + 20, y: y + 8 }; } };
 try { const s = JSON.parse(localStorage.getItem('bichos_pet3') || 'null'); if (s?.meuPet) { meuPet = s.meuPet; cor = s.cor; visual = s.visual ?? visual; pontos = s.pontos ?? 0; pontosDe = s.pontosDe ?? ''; nome = meuPet!.dono; $('voltar').hidden = false; $('voltar').textContent = `Voltar com ${meuPet!.nome}`; $('voltar').onclick = () => void entrar(); } } catch { /* first visit */ }
+if (TELAO) void abrirTelao();

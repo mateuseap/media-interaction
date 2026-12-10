@@ -274,105 +274,143 @@ td.id { font-family: var(--mono); font-size: 17px; color: var(--red-dark); white
   <div>
     <div class="bar" aria-hidden="true"></div>
     <div class="display">Bichos</div>
-    <p class="lead" style="margin-top:30px">Um torneio de bichos criados por IA. A mente de cada bicho roda só no computador do dono e aprende só com ele.</p>
+    <p class="lead" style="margin-top:30px">De quem é a vitória quando a sua IA luta por você? Um experimento sobre agentes pessoais que rodam no seu aparelho.</p>
   </div>
   <div class="meta">
     <span>Tendências em Mídia e Interação<br>Centro de Informática, UFPE</span>
-    <span class="r">meap, tema 16, primeira apresentação do projeto, 26/11<br>Setas ou espaço navegam. F para tela cheia.</span>
+    <span class="r">meap, tema 16: IA local, no dispositivo e no navegador<br>Setas ou espaço navegam. F para tela cheia.</span>
   </div>
 </section>
 
-<section class="slide" data-title="Da Testemunha ao Bichos">
-  <div class="head"><div class="kicker">De onde veio</div><h1>A mesma vila, uma pergunta nova</h1></div>
-  <div class="ponte">
-    <div class="box antes"><div class="tag">experimento, teste de 17/11</div><h3>A Testemunha</h3>
-      <ul class="clean"><li>Cada pessoa trazia uma IA local para a vila.</li><li>A IA guardava um segredo que só existia no aparelho do dono.</li><li>O dono podia apagar a memória, sem volta.</li></ul>
-      <div class="q">Se a única testemunha mora no aparelho de alguém, quem decide se a verdade aparece?</div></div>
-    <div class="seta" aria-hidden="true">&rarr;</div>
-    <div class="box agora"><div class="tag">projeto, a partir de 26/11</div><h3>Bichos</h3>
-      <ul class="clean"><li>A IA local vira um bicho que você cria e treina.</li><li>Ele aprende só com você, e a memória fica só no seu computador.</li><li>Ele age sozinho em público, no seu lugar.</li></ul>
-      <div class="q">Quando a sua IA age por você, com o que aprendeu de você, o que ela faz ainda é você?</div></div>
+<section class="slide" data-title="As quatro perguntas">
+  <div class="head"><div class="kicker">Em uma linha cada</div><h1>As quatro perguntas do professor</h1></div>
+  <div class="filters">
+    <div><div class="n">1 · O que entrega?</div><p><b>Um jogo que a turma joga agora e uma medida:</b> depois de cada luta, de quem a pessoa acha que foi a vitória ou a derrota.</p></div>
+    <div><div class="n">2 · Qual a finalidade?</div><p><b>Tornar palpável, em minutos,</b> um futuro em que a sua IA age por você, e observar quem as pessoas responsabilizam.</p></div>
+    <div><div class="n">3 · Qual a visão de futuro?</div><p><b>Agentes pessoais no aparelho</b> (efeito e6 do meu mapa) e o modelo que vira arquivo: copiável, herdável, apagável.</p></div>
+    <div><div class="n">4 · O que coleta?</div><p><b>Uma resposta por luta, com o contexto dela.</b> Sem texto livre. As memórias do bicho nunca saem do navegador do dono.</p></div>
   </div>
 </section>
 
-<section class="slide" data-title="A ideia">
-  <div class="head"><div class="kicker">A ideia</div><h1>Você treina. Ele luta.</h1></div>
+<section class="slide" data-title="1. O que entrega">
+  <div class="head"><div class="kicker">1 · O que isso entrega?</div><h1>Um torneio ao vivo e um registro do que a turma respondeu</h1></div>
   <div class="duo">
     <div class="txt"><ul class="clean">
-      <li><b>Choque</b> um bicho descrevendo o ovo: "sapo que adora forró".</li>
-      <li><b>Ensine</b> coisas a ele. Cada memória vira força, e às vezes um golpe novo.</li>
-      <li><b>Desafie</b> o bicho de alguém na praça, com a tecla E.</li>
-      <li>Na batalha, <b>o bicho escolhe os golpes sozinho</b>. Você só pode gritar.</li>
-      <li><b>Objetivo:</b> mais vitórias quando o relógio do torneio zerar.</li>
+      <li><b>O jogo:</b> cada pessoa choca e treina um bicho. Ele luta sozinho, no computador do dono.</li>
+      <li><b>O telão:</b> a praça inteira, a luta em andamento, o placar, um QR para entrar e as respostas da turma em barras.</li>
+      <li><b>A pergunta:</b> ao fim de cada luta, "de quem foi essa vitória (ou derrota)?".</li>
+      <li><b>O registro:</b> um arquivo JSON baixado do telão, que alimenta o REGISTRO.md.</li>
     </ul></div>
-    <div class="frame"><img class="shot" src="img/praca.png" alt="A praça do Bichos: dois donos com seus bichos, o aviso para desafiar e o painel de ensinar"></div>
+    <div class="frame"><img class="shot" src="img/telao.png" alt="O telão: praça com os bichos, QR code, placar, luta ao vivo e barras com as respostas da turma"></div>
   </div>
 </section>
 
-<section class="slide" data-title="Onde está a IA">
-  <div class="head"><div class="kicker">Onde está a IA local</div><h1>Cada golpe é decidido no computador do dono</h1></div>
-  <div class="duo">
-    <div class="frame"><img class="shot" src="img/batalha.png" alt="Tela de batalha: barras de HP, o golpe usado e a explicação de quem decidiu"></div>
-    <div class="txt"><ul class="clean">
-      <li>A mente do bicho é o Qwen2.5 1.5B, rodando no navegador via WebGPU.</li>
-      <li>Ela cria o bicho, inventa golpes a partir do que você ensina e escolhe o golpe na luta.</li>
-      <li>A tela mostra quem decidiu, em qual computador e por quê.</li>
-      <li>O grito só vale se o bicho lembrar: o que você ensinou vira +8 de poder.</li>
-      <li>O jogo fixa o dano. A IA não consegue trapacear.</li>
-    </ul></div>
-  </div>
-</section>
-
-<section class="slide" data-title="O que foi feito">
-  <div class="head"><div class="kicker">O que já funciona</div><h1>Primeiro entregável, no ar</h1></div>
-  <div class="fez">
-    <div><div class="n">jogo</div><h3>Praça e torneio</h3><p>A vila da Testemunha refeita de dia. Bichos em pixel art, desafio por proximidade, torneio de 6 minutos com placar e campeão.</p></div>
-    <div><div class="n">batalha</div><h3>Estilo Pokémon</h3><p>Barras de HP, vantagem de tipo, crítico, grito do dono e a explicação de cada decisão na tela.</p></div>
-    <div><div class="n">ia local</div><h3>Memória só sua</h3><p>O bicho mora no navegador. Ninguém mais tem cópia. Apagar não tem volta. Sem WebGPU, regras simples fazem o papel da IA.</p></div>
-  </div>
-</section>
-
-<section class="slide" data-title="Explorações">
-  <div class="head"><div class="kicker">O caminho até aqui</div><h1>Explorações do movimento 3</h1></div>
-  <table>
-    <tr><th>Versão</th><th>O que testava</th><th>Onde está</th></tr>
-    <tr><td class="id">Fantasma</td><td>Um personagem com IA local entra na chamada do Meet. A turma só assistia, e a pergunta não dependia da IA ser local.</td><td class="id">testemunha.lab.mateuseap.com/fantasma.html</td></tr>
-    <tr><td class="id">Testemunha</td><td>Cada pessoa traz uma IA local com um segredo que só ela guarda. Testada com a turma em 17/11.</td><td class="id">testemunha.lab.mateuseap.com</td></tr>
-    <tr><td class="id">Forja-Mundo</td><td>Sandbox 2D: escrever um item e a IA criar bioma e poder. Sem objetivo, virava mural.</td><td class="id">código no repositório</td></tr>
-    <tr><td class="id">Faz Aí, Forja Arena</td><td>Objetos e FPS em 3D. Ficou caro demais e o visual não chegou lá.</td><td class="id">código no repositório</td></tr>
-    <tr><td class="id">Tabuleiro, cartas</td><td>IA como juiz de cartas e obstáculos. Funcionava, mas a IA não era o personagem.</td><td class="id">só local</td></tr>
-    <tr><td class="id">Bichos</td><td>A IA local vira o personagem que você treina e que age por você.</td><td class="id">bichos.lab.mateuseap.com</td></tr>
-  </table>
-</section>
-
-<section class="slide" data-title="Objetivo e próximos passos">
-  <div class="head"><div class="kicker">Para onde o projeto vai, até 08/12</div><h1>O que eu quero observar</h1></div>
+<section class="slide" data-title="2. Finalidade">
+  <div class="head"><div class="kicker">2 · Qual a finalidade?</div><h1>Observar a quem a gente atribui o que a nossa IA faz</h1></div>
   <div class="idea">
     <div>
-      <p class="q">Se a IA treinada por você <b>age no seu lugar</b>, quem responde pelo que ela faz?</p>
+      <p class="q">Quando a sua IA age por você, com o que aprendeu de você, <b>o que ela faz ainda é você?</b></p>
       <dl>
-        <dt>Futuro</dt><dd>Efeito e6 do mapa: agentes pessoais no aparelho, que negociam e competem pelo dono. Hoje a gente joga; em 2031, a IA joga por nós.</dd>
-        <dt>Por que local</dt><dd>Na nuvem, a empresa teria a memória de todos os bichos. No aparelho, o bicho é só seu: ninguém copia, e apagar não tem volta.</dd>
-        <dt>No jogo</dt><dd>Você não controla a luta. Só treina antes e grita durante. O bicho decide.</dd>
+        <dt>Não é</dt><dd>Um produto, nem um jogo para ser bom. O jogo é o jeito de chegar à pergunta.</dd>
+        <dt>É</dt><dd>Um instrumento: a pessoa treina, não controla a luta, e depois diz de quem foi o resultado.</dd>
+        <dt>Por que jogo</dt><dd>Em 2031 isso seria uma negociação ou uma compra. Num torneio de seis minutos dá para repetir dezenas de vezes sem consequência.</dd>
       </dl>
     </div>
     <div class="expect">
-      <h3>Próximos passos</h3>
+      <h3>O que eu quero saber depois</h3>
       <ul class="clean">
-        <li><b>Medir:</b> o dono assume a derrota como dele, ou culpa o bicho? Registrar falas no teste.</li>
-        <li><b>IA de verdade:</b> rodar o Qwen em PCs com WebGPU e comparar bichos com IA e com regras.</li>
-        <li><b>Desobediência:</b> bicho mal treinado ignora mais o grito. Treino passa a ter peso real.</li>
-        <li><b>Herança:</b> exportar o bicho como arquivo para outra pessoa. Ele ainda é seu?</li>
-        <li><b>08/12:</b> torneio da turma, REGISTRO.md e apresentação final.</li>
+        <li>A pessoa assume a derrota, ou passa para o bicho?</li>
+        <li>A vitória é "minha", "do bicho" ou "nossa"?</li>
+        <li>Isso muda quando o vínculo com o bicho é maior?</li>
+        <li>Isso muda quando quem decidiu foi uma IA de verdade, e não uma regra?</li>
       </ul>
     </div>
   </div>
 </section>
 
+<section class="slide" data-title="3. Visão de futuro">
+  <div class="head"><div class="kicker">3 · Qual a visão de futuro?</div><h1>De agente que joga por você a modelo que se herda</h1></div>
+  <div class="spot">
+    <div class="s2"><div class="tag">hoje, no experimento</div><h3>O bicho luta por você</h3><p>Uma IA pequena, no seu navegador, aprende com o que você conta e escolhe os golpes. Você só grita.</p></div>
+    <div class="s1"><div class="tag">2031, no meu mapa (efeito e6)</div><h3>Seu agente age em público</h3><p>Agentes pessoais rodam no aparelho, com os seus dados, e negociam e competem em nome do dono.</p></div>
+    <div class="s3"><div class="tag">consequência, no mapa do professor</div><h3>O modelo vira arquivo</h3><p>Um arquivo pode ser copiado, modificado, herdado ou apreendido. De quem é um modelo treinado por você?</p></div>
+  </div>
+  <div class="why">
+    <div><b>Por que precisa ser local.</b> Na nuvem, a empresa teria a memória de todos os bichos, e "apagar" seria só esconder.</div>
+    <div><b>Por que não dá com tecnologia madura.</b> Um roteiro fixo não aprende com o dono, e uma API de nuvem tira o bicho do aparelho.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Do futuro para o jogo">
+  <div class="head"><div class="kicker">Como o jogo carrega a visão</div><h1>Cada regra do jogo é uma pergunta sobre 2031</h1></div>
+  <table>
+    <tr><th>No jogo</th><th>O que acontece</th><th>Pergunta sobre o futuro</th></tr>
+    <tr><td class="id">Ensinar</td><td>O que você conta vira memória e pode virar golpe novo.</td><td>A IA ajustada a você passa a ser sua?</td></tr>
+    <tr><td class="id">Vínculo</td><td>Quanto mais você ensina e vence junto, maior a chance de o bicho obedecer ao seu grito.</td><td>Delegar é confiar. Confiança se constrói ou se compra?</td></tr>
+    <tr><td class="id">Luta sozinha</td><td>O dono grita, o bicho decide. A tela mostra quem decidiu, onde e por quê.</td><td>Quem responde pelo que o agente faz?</td></tr>
+    <tr><td class="id">Passar adiante</td><td>O bicho vira um arquivo com tudo o que aprendeu e sai do seu computador.</td><td>O modelo treinado por você pode ser herdado? Ainda é seu?</td></tr>
+    <tr><td class="id">Apagar</td><td>Só existe naquele computador. Sem volta.</td><td>Quem tem o poder de desligar o seu agente?</td></tr>
+  </table>
+</section>
+
+<section class="slide" data-title="4. O que coleta">
+  <div class="head"><div class="kicker">4 · O que você está coletando?</div><h1>Uma resposta por luta, com o contexto dela</h1></div>
+  <table>
+    <tr><th>Dado</th><th>De onde vem</th><th>Para quê</th></tr>
+    <tr><td class="id">"De quem foi?"</td><td>Três botões, depois de cada luta: minha, do bicho, nossa (vitória) ou do azar (derrota).</td><td>A medida central do experimento.</td></tr>
+    <tr><td class="id">Ganhou ou perdeu</td><td>Resultado da luta.</td><td>Comparar como a pessoa atribui vitória e derrota.</td></tr>
+    <tr><td class="id">Vínculo</td><td>Calculado pelo jogo no momento da resposta.</td><td>Ver se mais vínculo muda a resposta.</td></tr>
+    <tr><td class="id">IA ou regra; obedeceu ao grito</td><td>Cada golpe informa quem decidiu e se seguiu o dono.</td><td>Separar o efeito da IA local do efeito do jogo.</td></tr>
+    <tr><td class="id">Nome do dono e do bicho</td><td>Digitados na entrada.</td><td>Placar e o registro do torneio.</td></tr>
+  </table>
+  <p class="src"><b>Não coleta:</b> as memórias do bicho (ficam só no navegador), texto livre, conta ou localização. <b>Atenção:</b> a rede da sala é um broker MQTT público, então o nome do dono, o do bicho e as respostas passam por ele em texto aberto.</p>
+</section>
+
+<section class="slide" data-title="Hipóteses">
+  <div class="head"><div class="kicker">Escritas antes de a turma jogar</div><h1>O que eu espero que aconteça</h1></div>
+  <div class="why" style="grid-template-columns:1fr;margin-top:6px">
+    <div><b>H1.</b> Na vitória, a maioria responde "minha" ou "nossa". Na derrota, cresce "do bicho" e "do azar". É o viés de atribuição que já conhecemos, só que agora com uma IA no meio.</div>
+    <div><b>H2.</b> Quanto maior o vínculo, mais respostas "nossa", nos dois resultados.</div>
+    <div><b>H3.</b> Quando o bicho ignora o grito e perde, a culpa vai para o bicho. Quando ignora e vence, o dono ainda assume o mérito.</div>
+    <div><b>O que me faria errar:</b> se todo mundo responder igual em qualquer situação, a pergunta não discrimina e o experimento não ilumina nada. A turma é pequena: serve para ver padrão, não para provar.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Como jogar">
+  <div class="head"><div class="kicker">Agora é com vocês</div><h1>Cinco passos para jogar</h1></div>
+  <div class="duo">
+    <div class="txt"><ul class="clean">
+      <li><b>1.</b> Aponte a câmera para o QR do telão, ou abra <span class="mono">bichos.lab.mateuseap.com</span>.</li>
+      <li><b>2.</b> Escreva seu nome e descreva o ovo: "sapo que adora forró".</li>
+      <li><b>3.</b> Ensine duas coisas ao bicho. Cada uma o deixa mais forte e mais ligado a você.</li>
+      <li><b>4.</b> Chegue perto do bicho de alguém e desafie (tecla E, ou toque no aviso). Grite uma dica.</li>
+      <li><b>5.</b> Responda "de quem foi?" e olhe as barras no telão.</li>
+    </ul></div>
+    <div class="frame"><img class="shot" src="img/celular-voz.png" alt="Tela do celular depois de uma luta, com a pergunta de quem foi a derrota e os três botões de resposta" style="max-height:540px;width:auto;margin:0 auto"></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Limites">
+  <div class="head"><div class="kicker">O que eu sei que não está resolvido</div><h1>Limites, ditos antes de vocês acharem</h1></div>
+  <div class="fez">
+    <div><div class="n">modelo</div><h3>Pequeno e falho</h3><p>Qwen2.5 1.5B no computador e 0.5B no celular, via WebGPU. Às vezes erra o formato ou o golpe. Sem WebGPU, regras simples decidem no lugar, e o registro marca isso.</p></div>
+    <div><div class="n">rede</div><h3>Broker público</h3><p>As mensagens da sala passam por um servidor aberto. Por isso a pergunta evita dado pessoal, e as memórias do bicho não trafegam.</p></div>
+    <div><div class="n">amostra</div><h3>Turma pequena</h3><p>Dá para ver padrão e contraexemplo, não para generalizar. O que sair daqui vai para o REGISTRO.md como observação, não como conclusão.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Perguntas para a sala">
+  <div class="head"><div class="kicker">Para fechar</div><h1>Duas perguntas para a sala</h1></div>
+  <div class="qs">
+    <div><div class="qn">1</div><p>Se o seu bicho perde porque ignorou o seu grito, a derrota é de quem?</p></div>
+    <div><div class="qn">2</div><p>Você passaria o bicho que treinou para outra pessoa? Ele ainda é seu?</p></div>
+  </div>
+</section>
+
 <section class="slide inverse" data-title="Jogue">
-  <div class="head"><div class="kicker">Agora é com vocês</div><h1 style="color:#fff">Choquem um bicho e entrem no torneio</h1></div>
+  <div class="head"><div class="kicker">Torneio da turma</div><h1 style="color:#fff">Choquem um bicho e entrem na praça</h1></div>
   <div class="link">bichos.lab.mateuseap.com</div>
-  <p class="lead" style="margin-top:30px">Chrome ou Edge, num computador. WASD para andar, E para desafiar. Clique no mapa para voltar a andar depois de digitar.</p>
+  <p class="lead" style="margin-top:30px">Celular ou computador, Chrome ou Edge. Telão em <span class="mono">bichos.lab.mateuseap.com/?telao</span>.</p>
 </section>
 
 <nav class="chrome" aria-label="Navegação">
