@@ -3,7 +3,10 @@
 *CIN0055, Tendências em Mídia e Interação, Centro de Informática, UFPE. Movimento 3.*
 *Aluno: meap (Mateus Elias). Tema 16: IA local, no dispositivo e no navegador.*
 
-**Para jogar:** https://testemunha.lab.mateuseap.com
+> **Versão final do projeto: [Rabisco](../rabisco/)**, no ar em https://rabisco.lab.mateuseap.com (slides em https://rabisco.lab.mateuseap.com/slides/).
+> O caminho da Testemunha até o Rabisco, com o que mudou e por quê, está em [`REGISTRO.md`](REGISTRO.md).
+
+**Para jogar (A Testemunha, testada em 17/11):** https://testemunha.lab.mateuseap.com
 
 Abra no **Chrome ou no Edge atualizados, num computador**. Na primeira vez, a página baixa a mente da sua testemunha (perto de 1 GB) e guarda no navegador. **Abra o link antes da aula.**
 

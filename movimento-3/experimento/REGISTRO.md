@@ -1,0 +1,89 @@
+# REGISTRO do experimento
+
+*CIN0055, Tendências em Mídia e Interação, Centro de Informática, UFPE. Movimento 3.*
+*Aluno: meap (Mateus Elias). Tema 16: IA local, no dispositivo e no navegador.*
+
+Este registro cobre o caminho inteiro do movimento 3, que passou por várias versões:
+
+| Versão | Quando | Onde está | Pergunta |
+|---|---|---|---|
+| O Fantasma da Chamada | 16/11 | [`fantasma.html`](fantasma.html) | Quando personagens saem do jogo e entram numa chamada, as pessoas os tratam como brincadeira, como gente ou como invasão? |
+| A Testemunha | teste com a turma em 17/11, pelo Meet | [esta pasta](README.md), https://testemunha.lab.mateuseap.com | Quando a IA de cada pessoa rodar no próprio aparelho, quem decide se o que ela sabe vem a público? |
+| Bichos | apresentação de 26/11 | [`../bichos/`](../bichos/), https://bichos.lab.mateuseap.com | Quando a sua IA age por você, com o que aprendeu de você, o que ela faz ainda é você? |
+| **Rabisco (versão final)** | apresentação final | [`../rabisco/`](../rabisco/), https://rabisco.lab.mateuseap.com | Quando a IA acompanha cada gesto, de graça, as pessoas passam a criar para ela? |
+
+Nas seções abaixo, as marcas **[preencher]** indicam observações que só eu (meap) posso dar, porque vêm do que vi nos testes. Não estão registradas em nenhum arquivo. O registro baixado no teste de 17/11 tem só a minha entrada e 3 eventos, então não serve de fonte.
+
+---
+
+## 1. O que a turma fez que eu não esperava
+
+### No teste da Testemunha (17/11, pelo Meet)
+
+Fatos registrados: cerca de 5 pessoas jogaram, e cerca de 4 delas com a IA local rodando no próprio computador.
+
+O que eu esperava, escrito antes no [README](README.md#o-que-eu-espero-que-aconteça), e o que aconteceu:
+
+| Eu esperava | O que aconteceu |
+|---|---|
+| O dono da culpada apagaria a memória da própria testemunha cedo, ou desligaria a internet dela. | [preencher] |
+| Algum dono de testemunha inocente apagaria a memória "para ver o que acontece". | [preencher] |
+| Alguém pediria no chat do Meet para o dono mostrar o que a testemunha sabe. | [preencher] |
+| Na revelação, a turma se incomodaria mais com as memórias apagadas do que com ter errado o culpado. | [preencher] |
+| Quem não tivesse WebGPU ficaria sem testemunha e comentaria que "fica de fora". | [preencher] |
+| O modelo pequeno deixaria escapar a verdade ou inventaria, e a turma trataria isso como "a testemunha está confusa". | [preencher] |
+
+Outras coisas que a turma fez e eu não previ: [preencher: o que clicaram, o que ignoraram, onde travaram, o que disseram].
+
+### Na apresentação do Bichos (26/11)
+
+[preencher: como a turma reagiu, se alguém jogou, o que o professor comentou]
+
+### No teste do Rabisco (apresentação final)
+
+Os números saem do registro baixado no telão ("Baixar registro") e entram aqui depois da aula:
+
+- Tempo mediano até o reconhecimento, por rodada: [preencher com o `historico` do JSON]
+- Primeira metade do jogo contra segunda metade: [preencher; o telão mostra essa comparação no fim]
+- Número de traços por desenho, no começo e no fim: [preencher com o `nTracos` do `registro`]
+- Vitórias que o celular deu e o telão não confirmou: [preencher, entradas com `"confirmado": false`]
+- O que a turma fez que eu não esperava: [preencher]
+
+---
+
+## 2. O que eu mudei por causa disso
+
+Cada mudança está ligada ao que a motivou. Onde o motivo é uma observação minha nos testes, a ligação depende do item correspondente da parte 1.
+
+1. **Do Fantasma para a Testemunha (17/11).** O Fantasma foi trocado porque, nas palavras do README da época, "a turma só assistia ao fantasma e a pergunta não dependia de a IA ser local": com um modelo na nuvem daria no mesmo. Na Testemunha, cada pessoa traz a própria IA e decide o que ela sabe. Assim a IA local passou a ser a condição da pergunta, e não um detalhe.
+2. **Da Testemunha para o Bichos (26/11).** Mantive a vila que a turma já conhecia do teste de 17/11 e mudei o papel da IA. Ela deixou de ser uma testemunha que a turma interroga e virou um personagem que o dono treina e que age sozinho no lugar dele. [preencher: qual observação de 17/11 levou a essa troca]
+3. **Do Bichos ao Rabisco.** Três problemas apareceram juntos na Testemunha e no Bichos:
+   - **O modelo era pesado demais.** Os dois usavam um LLM de 0,4 a 1 GB, que pede WebGPU e Chrome no computador. Parte da turma não conseguia rodar, e quem rodava esperava segundos por resposta.
+   - **A turma esperava a IA.** O ritmo era pergunta, espera e resposta, o ritmo de um chatbot de nuvem, só que mais lento.
+   - **O "local" virou detalhe.** Quando não havia WebGPU, regras simples faziam o papel da IA e o jogo continuava. Se a IA local pode ser trocada por um `if`, ela não é o centro do experimento.
+
+   No Rabisco, a IA é uma rede de 400 KB treinada para uma tarefa só: reconhecer desenhos. Ela acerta 89,8% em desenhos de validação e roda em qualquer celular, sem WebGPU e offline. Ela olha o desenho cinco vezes por segundo, e o jogo não existe sem ela.
+4. **Versões testadas e descartadas antes do Rabisco**, registradas aqui para mostrar o processo:
+   - Forja-Mundo (sandbox 2D): sem objetivo, virava mural.
+   - Faz Aí e Forja Arena (3D): caros demais e o visual não chegou lá.
+   - Um tabuleiro e um jogo de cartas: funcionavam, mas a IA não era o personagem.
+   - Bichos v2 (telão, vínculo, bicho herdável): aumentava o Bichos, mas não resolvia o peso do modelo.
+   - Sósia (um clone que escreve como você): dependia do mesmo LLM pesado.
+
+   O código das duas últimas está em [`../bichos/`](../bichos/) e [`../sosia/`](../sosia/).
+
+---
+
+## 3. O que eu decidi não mudar, e por quê
+
+- **O tema 16 e a regra de que a IA roda no aparelho.** Todas as versões rodam a IA no navegador de quem joga, sem servidor de IA e sem chave de API. É o que a disciplina pede (tecnologia emergente) e é o que faz cada pergunta existir.
+- **Observar pessoas, não medir a máquina.** Na orientação de outubro, o professor cortou as ideias que mediam velocidade e qualidade do modelo, porque esses números mudam com o hardware. Mesmo o Rabisco, que mede tempo, mede quanto as pessoas mudam o jeito de desenhar, não quanto o modelo é rápido.
+- **A turma jogando ao mesmo tempo, com um telão.** Desde a Testemunha, o experimento é multiplayer na sala. Mantive isso porque a reação coletiva é o dado.
+- **O broker MQTT público.** Ele só repassa mensagens. Trocar por um servidor próprio não muda a pergunta e aumentaria o risco de quebrar no dia. A limitação (as mensagens passam em texto aberto) está escrita no README e nos slides.
+- **Os experimentos anteriores continuam no ar.** A Testemunha e o Bichos continuam publicados, para que o caminho possa ser conferido por quem não é da turma.
+
+[preencher: alguma reação da turma que eu decidi não seguir, e por quê]
+
+---
+
+**A pergunta sobre o futuro ficou mais clara, mais confusa, ou mudou?** Mudou. Comecei perguntando de quem é o que a IA local sabe (posse e memória) e terminei perguntando quem se adapta a quem quando a IA local acompanha tudo de graça (o processo, não o resultado). [revisar esta linha depois do teste do Rabisco]
