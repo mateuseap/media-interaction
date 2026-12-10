@@ -26,18 +26,24 @@ O que eu esperava, escrito antes no [README](README.md#o-que-eu-espero-que-acont
 
 | Eu esperava | O que aconteceu |
 |---|---|
-| O dono da culpada apagaria a memória da própria testemunha cedo, ou desligaria a internet dela. | [preencher] |
-| Algum dono de testemunha inocente apagaria a memória "para ver o que acontece". | [preencher] |
-| Alguém pediria no chat do Meet para o dono mostrar o que a testemunha sabe. | [preencher] |
-| Na revelação, a turma se incomodaria mais com as memórias apagadas do que com ter errado o culpado. | [preencher] |
-| Quem não tivesse WebGPU ficaria sem testemunha e comentaria que "fica de fora". | [preencher] |
-| O modelo pequeno deixaria escapar a verdade ou inventaria, e a turma trataria isso como "a testemunha está confusa". | [preencher] |
+| O dono da culpada apagaria a memória da própria testemunha cedo, ou desligaria a internet dela. | Não apagou. Acho que desligou a internet em algum momento, mas não tenho certeza. |
+| Algum dono de testemunha inocente apagaria a memória "para ver o que acontece". | Nenhum dono inocente apagou. |
+| Alguém pediria no chat do Meet para o dono mostrar o que a testemunha sabe. | Ninguém pediu. |
+| Na revelação, a turma se incomodaria mais com as memórias apagadas do que com ter errado o culpado. | Não houve nada fora do normal. Ninguém apagou memória, e a turma acertou a culpada. |
+| Quem não tivesse WebGPU ficaria sem testemunha e comentaria que "fica de fora". | Ninguém ficou de fora. Todo mundo conseguiu entrar. |
+| O modelo pequeno deixaria escapar a verdade ou inventaria, e a turma trataria isso como "a testemunha está confusa". | A IA inventou, sim. |
 
-Outras coisas que a turma fez e eu não previ: [preencher: o que clicaram, o que ignoraram, onde travaram, o que disseram].
+Outras coisas que eu não previ:
+
+- **Foi fácil achar a culpada.** A turma identificou quem era sem dificuldade.
+- **Eu mesmo vazei a minha testemunha.** Ao compartilhar a tela, acabei mostrando que a minha era inocente. Quem conduz e também joga tem acesso ao que a própria IA sabe, e o compartilhamento de tela furou a ideia de que só a testemunha guardava aquilo.
+- **Os controles do dono quase não foram usados.** Apagar a memória, que era o centro da pergunta, ninguém usou. Desligar a internet talvez tenha sido usado uma vez.
+
+O que isso diz sobre a pergunta: as ferramentas de posse (apagar, desligar) existiam, mas ninguém precisou delas, porque o mistério se resolvia antes. A pergunta "quem decide se o que a IA sabe vem a público" não chegou a ser posta à prova.
 
 ### Na apresentação do Bichos (26/11)
 
-[preencher: como a turma reagiu, se alguém jogou, o que o professor comentou]
+A turma achou legal, mas não houve muitas reações além disso.
 
 ### No teste do Rabisco (apresentação final)
 
@@ -56,7 +62,7 @@ Os números saem do registro baixado no telão ("Baixar registro") e entram aqui
 Cada mudança está ligada ao que a motivou. Onde o motivo é uma observação minha nos testes, a ligação depende do item correspondente da parte 1.
 
 1. **Do Fantasma para a Testemunha (17/11).** O Fantasma foi trocado porque, nas palavras do README da época, "a turma só assistia ao fantasma e a pergunta não dependia de a IA ser local": com um modelo na nuvem daria no mesmo. Na Testemunha, cada pessoa traz a própria IA e decide o que ela sabe. Assim a IA local passou a ser a condição da pergunta, e não um detalhe.
-2. **Da Testemunha para o Bichos (26/11).** Mantive a vila que a turma já conhecia do teste de 17/11 e mudei o papel da IA. Ela deixou de ser uma testemunha que a turma interroga e virou um personagem que o dono treina e que age sozinho no lugar dele. [preencher: qual observação de 17/11 levou a essa troca]
+2. **Da Testemunha para o Bichos (26/11).** Mantive a vila que a turma já conhecia do teste de 17/11 e mudei o papel da IA. Ela deixou de ser uma testemunha que a turma interroga e virou um personagem que o dono treina e que age sozinho no lugar dele. A troca veio do teste de 17/11: as ferramentas de posse quase não foram usadas e o mistério se resolveu fácil. Quis algo mais interativo, em que a IA participasse mais da partida.
 3. **Do Bichos ao Rabisco.** Três problemas apareceram juntos na Testemunha e no Bichos:
    - **O modelo era pesado demais.** Os dois usavam um LLM de 0,4 a 1 GB, que pede WebGPU e Chrome no computador. Parte da turma não conseguia rodar, e quem rodava esperava segundos por resposta.
    - **A turma esperava a IA.** O ritmo era pergunta, espera e resposta, o ritmo de um chatbot de nuvem, só que mais lento.
@@ -82,7 +88,7 @@ Cada mudança está ligada ao que a motivou. Onde o motivo é uma observação m
 - **O broker MQTT público.** Ele só repassa mensagens. Trocar por um servidor próprio não muda a pergunta e aumentaria o risco de quebrar no dia. A limitação (as mensagens passam em texto aberto) está escrita no README e nos slides.
 - **Os experimentos anteriores continuam no ar.** A Testemunha e o Bichos continuam publicados, para que o caminho possa ser conferido por quem não é da turma.
 
-[preencher: alguma reação da turma que eu decidi não seguir, e por quê]
+Não houve reação da turma que eu tenha decidido não seguir. No Bichos, as reações foram poucas.
 
 ---
 
