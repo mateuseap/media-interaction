@@ -204,6 +204,7 @@ td.id { font-family: var(--mono); font-size: 17px; color: var(--red-dark); white
 .cmd h3 { font-size: 24px; margin-bottom: 6px; }
 .cmd p { font-size: 20px; color: rgba(255,255,255,.8); }
 .kbd { font-family: var(--mono); font-size: 18px; border: 2px solid currentColor; border-radius: 4px; padding: 1px 8px; }
+.qr{display:grid;gap:14px;justify-items:center;align-self:center}.qr img{width:340px;height:340px;image-rendering:pixelated;border:3px solid var(--ink);background:#fff;padding:10px}.qr .mono{font-size:22px}.qr.grande img{width:520px;height:520px;border:0;padding:18px}
 </style>
 <style>
 .arch { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; flex: 1; min-height: 0; align-items: stretch; }
@@ -274,7 +275,7 @@ td.id { font-family: var(--mono); font-size: 17px; color: var(--red-dark); white
   <div>
     <div class="bar" aria-hidden="true"></div>
     <div class="display">Rabisco</div>
-    <p class="lead" style="margin-top:30px">Desenhe contra a IA do seu celular. Um experimento sobre o que muda quando a máquina acompanha cada traço, de graça e sem rede.</p>
+    <p class="lead" style="margin-top:30px">Quando olhar fica de graça, quem se adapta a quem? Um jogo de desenho julgado pela IA do seu celular.</p>
   </div>
   <div class="meta">
     <span>Tendências em Mídia e Interação<br>Centro de Informática, UFPE</span>
@@ -282,131 +283,146 @@ td.id { font-family: var(--mono); font-size: 17px; color: var(--red-dark); white
   </div>
 </section>
 
-<section class="slide" data-title="As quatro perguntas">
-  <div class="head"><div class="kicker">Em uma linha cada</div><h1>As quatro perguntas do professor</h1></div>
-  <div class="filters">
-    <div><div class="n">1 · O que entrega?</div><p><b>Um jogo que a turma joga agora,</b> um telão com todos os desenhos ao vivo e um registro do tempo até a IA reconhecer cada um.</p></div>
-    <div><div class="n">2 · Qual a finalidade?</div><p><b>Ver se as pessoas passam a criar para a máquina</b> quando ela acompanha cada gesto em tempo real.</p></div>
-    <div><div class="n">3 · Qual a visão de futuro?</div><p><b>Inferência contínua e gratuita no aparelho:</b> a IA deixa de julgar o resultado e passa a olhar o processo.</p></div>
-    <div><div class="n">4 · O que coleta?</div><p><b>Tempo, número de traços e a sequência de palpites</b> de cada desenho. Sem conta, câmera, microfone ou localização.</p></div>
-  </div>
-</section>
-
-<section class="slide" data-title="1. O que entrega">
-  <div class="head"><div class="kicker">1 · O que isso entrega?</div><h1>Um jogo de sala, um telão e uma medida</h1></div>
-  <div class="duo">
-    <div class="txt"><ul class="clean">
-      <li><b>O jogo:</b> o telão sorteia uma palavra e todo mundo desenha no celular ao mesmo tempo.</li>
-      <li><b>A IA local</b> olha o desenho cinco vezes por segundo e diz o que acha que é. Reconheceu, pontuou.</li>
-      <li><b>O telão:</b> todos os desenhos ao vivo, com o palpite de cada celular, o placar e a galeria de cada rodada.</li>
-      <li><b>A medida:</b> segundos até a IA reconhecer, rodada a rodada, num gráfico e num arquivo JSON.</li>
-    </ul></div>
-    <div class="frame"><img class="shot" src="img/galeria.png" alt="Telão depois de uma rodada: três desenhos de sol, dois reconhecidos com o tempo de cada um e um não reconhecido, com o palpite da IA"></div>
-  </div>
-</section>
-
-<section class="slide" data-title="Onde está a IA">
-  <div class="head"><div class="kicker">A tecnologia</div><h1>Uma rede de 400 KB que roda em qualquer celular</h1></div>
-  <div class="duo">
-    <div class="txt"><ul class="clean">
-      <li>Rede convolucional com <b>102 mil pesos</b>, treinada por mim em <b>144 mil desenhos</b> de 40 categorias do Quick, Draw! (Google).</li>
-      <li>Acerta <b>89,8%</b> de 12 mil desenhos que não viu no treino.</li>
-      <li>A inferência foi escrita à mão, sem biblioteca: sem WebGPU, sem download grande, <b>offline</b> depois de carregar. Cerca de 7 ms por palpite.</li>
-      <li><b>O telão confere:</b> roda a mesma rede nos traços recebidos antes de dar os pontos.</li>
-    </ul></div>
-    <div class="frame"><img class="shot" src="img/celular.png" alt="Celular depois de acertar: a IA reconheceu sol, conferido no telão, mais 92 pontos, e o desenho" style="max-height:540px;width:auto;margin:0 auto"></div>
-  </div>
-</section>
-
-<section class="slide" data-title="2. Finalidade">
-  <div class="head"><div class="kicker">2 · Qual a finalidade?</div><h1>Ver se a gente passa a criar para a máquina</h1></div>
+<section class="slide" data-title="O tema">
+  <div class="head"><div class="kicker">O ponto de partida</div><h1>A inteligência sai da nuvem e vai para o aparelho</h1></div>
   <div class="idea">
     <div>
-      <p class="q">Quando a IA roda no aparelho e acompanha cada gesto, <b>as pessoas passam a criar para ela?</b></p>
+      <p class="q">Roda no celular, no laptop e na aba do navegador: <b>sem chave de API, sem custo por chamada, sem enviar dado para fora.</b></p>
       <dl>
-        <dt>Não é</dt><dd>Um produto, nem um clone do Quick, Draw!. O jogo é o jeito de repetir a situação muitas vezes em poucos minutos.</dd>
-        <dt>É</dt><dd>Um instrumento: a mesma tarefa, rodada após rodada, com a IA olhando o processo e não só o resultado.</dd>
-        <dt>A medida</dt><dd>Se o tempo até o reconhecimento cai e os desenhos ficam mais simples, a turma se adaptou à máquina.</dd>
+        <dt>Meu mapa</dt><dd>Tarefas passam a funcionar sem servidor de IA (e3) e o custo por uso cai perto de zero (e3.1).</dd>
+        <dt>O professor</dt><dd>A inferência vira recurso local não medido: sem cota, sem conta e sem registro do lado de quem desenvolve.</dd>
       </dl>
     </div>
     <div class="expect">
-      <h3>O que eu quero saber depois</h3>
+      <h3>A pergunta que eu carreguei o semestre todo</h3>
       <ul class="clean">
-        <li>O tempo cai da primeira para a última rodada?</li>
-        <li>Os desenhos perdem detalhes que a IA não usa?</li>
-        <li>Alguém tenta enganar a IA de propósito?</li>
-        <li>A turma confia no veredito do celular, ou só no do telão?</li>
+        <li>O que muda <b>para as pessoas</b> quando a IA mora no aparelho delas?</li>
+        <li>Não "quão bem roda": o professor cortou as ideias que mediam a máquina, porque esse número muda a cada ano.</li>
+        <li>O experimento tinha que observar gente, não hardware.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="slide" data-title="3. Visão de futuro">
-  <div class="head"><div class="kicker">3 · Qual a visão de futuro?</div><h1>A IA deixa de julgar o resultado e passa a olhar o processo</h1></div>
-  <div class="spot">
-    <div class="s2"><div class="tag">hoje, no experimento</div><h3>Ela acompanha o traço</h3><p>Cinco palpites por segundo, enquanto a pessoa desenha. Nenhum custo e nenhuma chamada de rede.</p></div>
-    <div class="s1"><div class="tag">2031, no meu mapa (e3, e3.1)</div><h3>O custo por uso cai perto de zero</h3><p>Tarefas funcionam sem servidor de IA. Olhar continuamente vira o padrão em teclado, câmera, caneta e voz.</p></div>
-    <div class="s3"><div class="tag">no mapa do professor</div><h3>Inferência sem medida</h3><p>Rodar local é rodar sem cota, sem conta e sem registro do lado de quem desenvolve.</p></div>
-  </div>
-  <div class="why">
-    <div><b>Por que precisa ser local.</b> Na nuvem, 30 pessoas × 5 palpites por segundo × 25 s são 3.750 chamadas por rodada, com latência em cada uma e cada traço registrado num servidor.</div>
-    <div><b>O que isso muda.</b> Quando olhar é de graça, a máquina pode acompanhar tudo o que a gente faz. A pergunta passa a ser quem se adapta a quem.</div>
+<section class="slide" data-title="O caminho">
+  <div class="head"><div class="kicker">O que eu construí</div><h1>Quatro experimentos, uma pergunta cada</h1></div>
+  <table>
+    <tr><th>Experimento</th><th>A pergunta</th><th>O que aconteceu</th></tr>
+    <tr><td class="id">Fantasma</td><td>Um personagem com IA local entra na chamada do Meet. Tratamos como brincadeira, gente ou invasão?</td><td>A turma só assistia, e a pergunta não dependia de a IA ser local.</td></tr>
+    <tr><td class="id">Testemunha</td><td>Se a única testemunha mora no aparelho de alguém, quem decide se a verdade aparece?</td><td>Testada com a turma em 17/11, pelo Meet. Cada testemunha pedia ~1 GB e Chrome no computador.</td></tr>
+    <tr><td class="id">Bichos</td><td>Quando a sua IA age por você, com o que aprendeu de você, o que ela faz ainda é você?</td><td>Apresentado em 26/11. Sem WebGPU, regras simples faziam o papel da IA.</td></tr>
+    <tr><td class="id">Rabisco</td><td>Quando a IA acompanha cada gesto, de graça, as pessoas passam a criar para ela?</td><td>Hoje, com vocês.</td></tr>
+  </table>
+  <p class="src">No meio do caminho também ficaram Forja-Mundo, Faz Aí, Forja Arena, um tabuleiro e um jogo de cartas: o 3D ficou caro, e sem a IA local como centro a pergunta se perdia.</p>
+</section>
+
+<section class="slide" data-title="O que deu errado">
+  <div class="head"><div class="kicker">O que os primeiros experimentos me ensinaram</div><h1>Eu estava tentando pôr a nuvem dentro do celular</h1></div>
+  <div class="fez">
+    <div><div class="n">o modelo</div><h3>Pesado demais</h3><p>Testemunha e Bichos usavam um LLM de 0,4 a 1 GB, com WebGPU e Chrome no computador. Parte da turma não conseguia rodar, e quem rodava esperava segundos por resposta.</p></div>
+    <div><div class="n">a interação</div><h3>A turma esperava a IA</h3><p>O ritmo era: pergunta, espera, resposta. Exatamente o ritmo de um chatbot na nuvem, só que mais lento.</p></div>
+    <div><div class="n">a pergunta</div><h3>O "local" virava detalhe</h3><p>Quando a IA falhava, regras faziam o papel dela e o jogo continuava. Se dá para trocar a IA local por um if, ela não é o centro do experimento.</p></div>
   </div>
 </section>
 
-<section class="slide" data-title="4. O que coleta">
-  <div class="head"><div class="kicker">4 · O que você está coletando?</div><h1>Como cada desenho chegou ao reconhecimento</h1></div>
+<section class="slide" data-title="A virada">
+  <div class="head"><div class="kicker">A virada</div><h1>IA local não é um ChatGPT menor</h1></div>
+  <div class="spot">
+    <div class="s3"><div class="tag">o que eu fazia</div><h3>Um LLM imitando a nuvem</h3><p>Grande, lento, genérico. O aparelho sofre para fazer pior uma coisa que a nuvem já faz.</p></div>
+    <div class="s2"><div class="tag">o que o aparelho faz bem</div><h3>Olhar o tempo todo</h3><p>Um modelo pequeno, treinado para uma tarefa só, pode rodar várias vezes por segundo, sem rede e sem custo.</p></div>
+    <div class="s1"><div class="tag">o que isso abre</div><h3>A IA acompanha o processo</h3><p>Ela deixa de julgar só o resultado final e passa a reagir enquanto a pessoa faz.</p></div>
+  </div>
+  <div class="why"><div><b>Na nuvem, cada olhada custa:</b> uma chamada, uma espera, um registro num servidor.</div><div><b>No aparelho, olhar é de graça.</b> É essa mudança que o Rabisco põe na mão da turma.</div></div>
+</section>
+
+<section class="slide" data-title="O Rabisco">
+  <div class="head"><div class="kicker">O experimento</div><h1>Todo mundo desenha. A IA de cada celular tenta adivinhar.</h1></div>
+  <div class="duo">
+    <div class="txt"><ul class="clean">
+      <li>O telão sorteia uma palavra. A turma desenha ao mesmo tempo, no celular.</li>
+      <li>A IA do celular olha o desenho <b>cinco vezes por segundo</b> e diz o que acha que é.</li>
+      <li>Reconheceu a palavra, pontuou. Quanto mais rápido, mais pontos.</li>
+      <li>O telão mostra todos os desenhos ao vivo e <b>confere cada vitória</b> rodando a mesma IA de novo.</li>
+      <li>No fim: pódio, galeria e o tempo de cada rodada, num gráfico e num arquivo.</li>
+    </ul></div>
+    <div class="frame"><img class="shot" src="img/galeria.png" alt="Telão depois de uma rodada: três desenhos de sol, dois reconhecidos com o tempo de cada um e um não reconhecido, com o palpite da IA"></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Por dentro">
+  <div class="head"><div class="kicker">Por dentro</div><h1>Uma rede de 400 KB que roda em qualquer celular</h1></div>
+  <div class="duo">
+    <div class="txt"><ul class="clean">
+      <li>Treinei uma rede convolucional de <b>102 mil pesos</b> com <b>144 mil desenhos</b> de 40 categorias do Quick, Draw!, do Google.</li>
+      <li>Ela acerta <b>89,8%</b> de 12 mil desenhos que não viu no treino.</li>
+      <li>Escrevi a inferência à mão, sem biblioteca: sem WebGPU, sem download grande e <b>offline</b> depois de carregar. Cerca de 7 ms por palpite num notebook.</li>
+      <li>De 1 GB para 400 KB: o modelo ficou 2.500 vezes menor e passou a rodar no aparelho de todo mundo.</li>
+    </ul></div>
+    <div class="frame"><img class="shot" src="img/celular.png" alt="Celular depois de acertar: a IA reconheceu sol, conferido no telão, mais 92 pontos, e o desenho" style="max-height:540px;width:auto;margin:0 auto"></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Por que só faz sentido local">
+  <div class="head"><div class="kicker">Por que isso não existia com tecnologia madura</div><h1>Acompanhar cada traço só é viável no aparelho</h1></div>
+  <div class="funnel">
+    <div class="f1"><div class="big">3.750</div><p>chamadas por rodada, se fosse na nuvem: 30 pessoas × 5 palpites por segundo × 25 segundos.</p></div>
+    <div class="f2"><div class="big">0</div><p>chamadas de rede para adivinhar, no Rabisco. Cada palpite acontece no celular de quem desenha.</p></div>
+    <div class="f3"><div class="big">~7 ms</div><p>por palpite, medidos num notebook. A IA responde antes de a pessoa terminar o traço seguinte.</p></div>
+  </div>
+  <div class="why"><div><b>Na nuvem</b> isso seria uma conta por chamada, uma espera de rede em cada palpite e cada traço registrado num servidor.</div><div><b>No aparelho</b> é instantâneo, não custa nada para quem fez e funciona até sem internet.</div></div>
+</section>
+
+<section class="slide" data-title="Visão de futuro">
+  <div class="head"><div class="kicker">Para onde isso vai</div><h1>Quando olhar é de graça, a máquina acompanha tudo</h1></div>
+  <div class="steps" style="grid-template-columns:repeat(4,1fr)">
+    <div class="done"><b>Hoje</b><p>Modelos pequenos no aparelho já olham em tempo real: teclado, câmera, caneta, voz.</p></div>
+    <div><b>1ª ordem</b><p>Acompanhar continuamente vira o padrão, porque não custa nada a quem desenvolve (e3.1).</p></div>
+    <div><b>2ª ordem</b><p>As interfaces passam a reagir ao processo: o rascunho, o gesto, o jeito de resolver, e não só ao resultado.</p></div>
+    <div><b>3ª ordem</b><p>As pessoas ajustam o próprio jeito de fazer para serem entendidas. Escrevem, falam e desenham para a máquina.</p></div>
+  </div>
+  <div class="why"><div><b>O risco:</b> a criação fica parecida, porque todo mundo aprende a fazer do jeito que a máquina reconhece.</div><div><b>O Rabisco mede a 3ª ordem em miniatura:</b> em 6 rodadas, a turma começa a desenhar para a IA?</div></div>
+</section>
+
+<section class="slide" data-title="O que eu observo">
+  <div class="head"><div class="kicker">O que o jogo coleta, e para quê</div><h1>Como cada desenho chega a ser reconhecido</h1></div>
   <table>
-    <tr><th>Dado</th><th>De onde vem</th><th>Para quê</th></tr>
-    <tr><td class="id">Tempo até reconhecer</td><td>Do início da rodada até a IA do celular acertar.</td><td>A medida central: cai ao longo do jogo?</td></tr>
-    <tr><td class="id">Número de traços</td><td>Contado no celular.</td><td>Ver se os desenhos ficam mais simples.</td></tr>
-    <tr><td class="id">Sequência de palpites</td><td>Cada vez que o palpite principal da IA muda.</td><td>Ver onde a IA hesita e o que a pessoa fez para convencê-la.</td></tr>
-    <tr><td class="id">Confirmado no telão</td><td>O telão roda a mesma rede nos traços recebidos.</td><td>Conferir o veredito local e evitar trapaça.</td></tr>
-    <tr><td class="id">Palavra e nome</td><td>Sorteada no telão; digitado na entrada.</td><td>Placar, galeria e comparação entre palavras.</td></tr>
+    <tr><th>Dado</th><th>Para quê</th></tr>
+    <tr><td class="id">Segundos até a IA reconhecer</td><td>A medida central: cai da primeira para a última rodada?</td></tr>
+    <tr><td class="id">Número de traços</td><td>Os desenhos ficam mais simples, sem os detalhes que a IA não usa?</td></tr>
+    <tr><td class="id">Sequência de palpites</td><td>Onde a IA hesita, e o que a pessoa fez para convencê-la.</td></tr>
+    <tr><td class="id">Confirmado no telão</td><td>O veredito do celular bate com o do telão? Dá para confiar na IA local?</td></tr>
   </table>
   <p class="src"><b>Não coleta:</b> conta, câmera, microfone ou localização. <b>Atenção:</b> os traços vão para o telão por um broker MQTT público, em texto aberto, para montar a galeria.</p>
 </section>
 
 <section class="slide" data-title="Hipóteses">
-  <div class="head"><div class="kicker">Escritas antes de a turma jogar</div><h1>O que eu espero que aconteça</h1></div>
+  <div class="head"><div class="kicker">Escritas antes de vocês jogarem</div><h1>O que eu espero que aconteça</h1></div>
   <div class="why" style="grid-template-columns:1fr;margin-top:6px">
     <div><b>H1.</b> O tempo mediano até o reconhecimento cai da primeira para a segunda metade do jogo.</div>
-    <div><b>H2.</b> O número de traços cai: as pessoas tiram detalhes que a IA não usa e desenham o "sol de criança" em vez do sol delas.</div>
-    <div><b>H3.</b> Quando a IA erra de um jeito engraçado, a turma tenta enganá-la de propósito.</div>
+    <div><b>H2.</b> O número de traços cai: vocês vão tirar detalhes e desenhar o "sol de criança" em vez do sol de vocês.</div>
+    <div><b>H3.</b> Quando a IA errar de um jeito engraçado, alguém vai tentar enganá-la de propósito.</div>
     <div><b>O que me faria errar:</b> se o tempo e os traços não mudarem, ou mudarem só porque as palavras ficaram mais fáceis. A turma é pequena: serve para ver padrão, não para provar.</div>
   </div>
 </section>
 
-<section class="slide" data-title="O caminho">
-  <div class="head"><div class="kicker">Como cheguei aqui</div><h1>De personagem que conversa a modelo minúsculo que observa</h1></div>
-  <div class="steps">
-    <div class="done"><b>17/11 · Testemunha</b><p>IA local guardava um segredo. A turma testou pelo Meet.</p></div>
-    <div class="done"><b>26/11 · Bichos</b><p>Um bicho treinado pelo dono lutava sozinho.</p></div>
-    <div class="done"><b>Bichos v2 e Sósia</b><p>Telão, vínculo, clone que escreve como você. Testados e descartados.</p></div>
-    <div><b>O problema</b><p>Todos dependiam de um LLM de 0,4 a 1 GB, de WebGPU e de segundos por resposta.</p></div>
-    <div><b>Rabisco</b><p>Um modelo de 400 KB, treinado para uma tarefa só, roda em qualquer celular.</p></div>
-  </div>
-  <div class="why"><div><b>O que aprendi.</b> IA local não é só um LLM menor. O que o aparelho faz bem hoje é uma tarefa estreita, rápida e contínua.</div><div><b>Por que mudar no fim.</b> Nos testes, a turma esperava a IA responder. Aqui é a IA que acompanha a turma.</div></div>
-</section>
-
 <section class="slide" data-title="Como jogar">
-  <div class="head"><div class="kicker">Agora é com vocês</div><h1>Três passos para jogar</h1></div>
-  <div class="duo">
+  <div class="head"><div class="kicker">Agora é com vocês</div><h1>Peguem o celular</h1></div>
+  <div class="duo" style="grid-template-columns:auto 1fr;gap:64px">
+    <div class="qr"><img src="img/qr.svg" alt="QR code que abre rabisco.lab.mateuseap.com"><div class="mono">rabisco.lab.mateuseap.com</div></div>
     <div class="txt"><ul class="clean">
-      <li><b>1.</b> Aponte a câmera para o QR do telão, ou abra <span class="mono">rabisco.lab.mateuseap.com</span>.</li>
+      <li><b>1.</b> Aponte a câmera para o QR code.</li>
       <li><b>2.</b> Escreva seu nome. Enquanto espera, desenhe qualquer coisa e veja a IA chutar.</li>
       <li><b>3.</b> Quando o telão sortear a palavra, desenhe. Quanto antes a IA do seu celular acertar, mais pontos.</li>
-    </ul><p class="small" style="margin-top:24px">Funciona em qualquer celular com navegador recente. Não precisa instalar nada.</p></div>
-    <div class="frame"><img class="shot" src="img/desenhando.png" alt="Celular durante a rodada: a palavra, o quadro com o desenho e o palpite da IA" style="max-height:600px;width:auto;margin:0 auto"></div>
+    </ul><p class="small" style="margin-top:24px">Qualquer celular com navegador recente. Não precisa instalar nada.</p></div>
   </div>
 </section>
 
-<section class="slide" data-title="Limites e próximos passos">
+<section class="slide" data-title="Limites e próximo semestre">
   <div class="head"><div class="kicker">O que não está resolvido</div><h1>Limites, e o que eu faria com mais um semestre</h1></div>
   <div class="fez">
-    <div><div class="n">limites</div><h3>40 palavras, um estilo</h3><p>O modelo só conhece 40 categorias e aprendeu com desenhos do mundo todo, então acerta mais o desenho "típico". A turma é pequena e o broker da sala é público.</p></div>
-    <div><div class="n">próximo semestre</div><h3>Desenhar e ser visto</h3><p>Comparar duas versões: uma em que a IA comenta cada traço e outra em que ela só julga no fim. A presença do olhar muda o desenho?</p></div>
-    <div><div class="n">próximo semestre</div><h3>Aprender com a turma</h3><p>Ajustar o modelo no próprio aparelho com os desenhos de cada pessoa. A máquina se adapta a você, em vez de você a ela.</p></div>
+    <div><div class="n">limites</div><h3>40 palavras, um estilo</h3><p>O modelo conhece 40 categorias e aprendeu com desenhos do mundo todo, então acerta mais o desenho "típico". A turma é pequena e o broker da sala é público.</p></div>
+    <div><div class="n">próximo semestre</div><h3>Ser visto muda o desenho?</h3><p>Duas versões: uma em que a IA comenta cada traço e outra em que ela só julga no fim. Comparar os desenhos das duas.</p></div>
+    <div><div class="n">próximo semestre</div><h3>A máquina se adapta a você</h3><p>Ajustar o modelo no próprio aparelho com os desenhos de cada pessoa. Quem se adapta a quem, quando os dois aprendem?</p></div>
   </div>
 </section>
 
@@ -419,9 +435,15 @@ td.id { font-family: var(--mono); font-size: 17px; color: var(--red-dark); white
 </section>
 
 <section class="slide inverse" data-title="Jogue">
-  <div class="head"><div class="kicker">Torneio da turma</div><h1 style="color:#fff">Peguem o celular e desenhem</h1></div>
-  <div class="link">rabisco.lab.mateuseap.com</div>
-  <p class="lead" style="margin-top:30px">Qualquer celular, sem instalar nada. Telão em <span class="mono">rabisco.lab.mateuseap.com/?telao</span>.</p>
+  <div class="duo" style="grid-template-columns:auto 1fr;gap:72px;flex:1">
+    <div class="qr grande"><img src="img/qr.svg" alt="QR code que abre rabisco.lab.mateuseap.com"></div>
+    <div>
+      <div class="kicker">Aponte a câmera</div>
+      <h1 style="color:#fff">Peguem o celular e desenhem</h1>
+      <div class="link" style="font-size:44px">rabisco.lab.mateuseap.com</div>
+      <p class="lead">Qualquer celular, sem instalar nada.</p>
+    </div>
+  </div>
 </section>
 
 <nav class="chrome" aria-label="Navegação">
