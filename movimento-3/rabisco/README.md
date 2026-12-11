@@ -54,15 +54,39 @@ No registro do telão, por pessoa e rodada: a palavra, se foi reconhecido, se o 
 | `src/raster.ts` | Traços para imagem de 28×28, igual no treino e no celular |
 | `src/regras.ts` | Palavras, simplificação dos traços, pontos (com teste em `src/regras.test.ts`) |
 | `treino/` | Como baixar os dados e treinar de novo |
+| `test/e2e.mjs` | Teste ponta a ponta: telão e três jogadores simulados |
+| `package.json` | Dependências e comandos (`npm test`, `build`, `serve`, `e2e`, `treinar`) |
 | `slides/` | Slides da apresentação |
 
-## Como treinar e compilar
+## Como rodar numa máquina nova
+
+Precisa de Node.js 20 ou mais novo. Nada mais é obrigatório: o jogo é um site estático.
 
 ```
-treino/baixar.sh                         # ~4 MB por categoria do Quick, Draw!
-npx tsx treino/treinar.mjs               # precisa de @tensorflow/tfjs-node; ~14 min em 12 núcleos
-esbuild src/main.ts --bundle --format=esm --minify --target=es2020 --outfile=app.js
-npx tsx src/regras.test.ts
+cd movimento-3/rabisco
+npm install --omit=optional   # mqtt, qrcode, esbuild, tsx, serve, playwright-core
+npm test                      # regras do jogo
+npm run build                 # gera app.js a partir de src/main.ts
+npm run serve                 # abre em http://localhost:8080 (telão em http://localhost:8080/?telao)
 ```
 
-O treino fica em `treino/` e grava `pesos.bin`, `pesos.json` e `ref.json` (saídas de referência para conferir `src/modelo.ts`).
+O `app.js`, os pesos da rede (`pesos.bin`, `pesos.json`) e o `index.html` já estão no repositório, então `npm run serve` funciona mesmo sem compilar. Os celulares precisam alcançar o mesmo endereço. Na rede local, troque `localhost` pelo IP do computador. Para a turma, use o site publicado.
+
+**Teste ponta a ponta** (telão e três jogadores simulados, que desenham traços reais do Quick, Draw!):
+
+```
+npm run baixar-dados          # ~4 MB por categoria do Quick, Draw!, em treino/data/
+CHROMIUM=/caminho/do/chrome npm run e2e
+```
+
+## Como treinar de novo
+
+```
+npm install                   # inclui @tensorflow/tfjs-node (opcional, ~200 MB)
+npm run baixar-dados
+npm run treinar               # ~14 min em 12 núcleos; grava pesos.bin, pesos.json e ref.json
+```
+
+O `ref.json` guarda saídas de referência do TensorFlow.js para conferir `src/modelo.ts`. No último treino, a diferença máxima foi de 0,0000003.
+
+Não há senha, chave de API ou conta: o broker MQTT (`broker.emqx.io`) é público e não pede login.

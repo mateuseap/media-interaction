@@ -33,7 +33,7 @@ GUIA OPUS - APRESENTAÇÃO MEAP | CIN0055 TMI 2026.2 | TEMA 16 IA LOCAL
 - A aula é discussão, não palestra. O professor traz o mapa dele + confronto com 5 perguntas.
 - Os 4 critérios que valem nota no feedback: puxou discussão? efeitos ancorados em fonte? mostrou o contra-mapa? experimento claro?
 1.7 Banco da página (leitura pública, mesma base que o site lê):
-- Supabase REST https://rrfjezpecrjzaomqiouk.supabase.co/rest/v1/ KEY sb_publishable_zC5cR1oRWD1Wf8TdzCQlkA_Rv5V5qzk
+- Supabase REST https://rrfjezpecrjzaomqiouk.supabase.co/rest/v1/ KEY [chave pública do site da disciplina, removida do repositório]
 - Tabelas: tmi_tema (escolhas), tmi_alunos (links), tmi_skill_feedback, tmi_aula_feedback (feedbacks reais da turma, melhor gabarito do que a turma valoriza)
 
 2. O QUE A TURMA DE FATO COBRA (extraído dos feedbacks reais no banco)
