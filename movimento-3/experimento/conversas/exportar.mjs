@@ -11,7 +11,7 @@ const LIMITE_TEXTO = 6000, LIMITE_FERRAMENTA = 500, LIMITE_RESULTADO = 400;
 const REGRAS = [
   [/-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----/g, '[chave privada removida]'],
   [/\b(sk|rk|pk)-[A-Za-z0-9_-]{16,}/g, '[chave removida]'],
-  [/\bsb_(publishable|secret)_[A-Za-z0-9_-]{10,}/g, '[chave removida]'],
+  [/\bsb_(publishable|secret)_[A-Za-z0-9_-]*/g, '[chave removida]'],
   [/\bgh[pousr]_[A-Za-z0-9]{20,}/g, '[token removido]'],
   [/\bgithub_pat_[A-Za-z0-9_]{20,}/g, '[token removido]'],
   [/\bAKIA[0-9A-Z]{16}\b/g, '[chave removida]'],

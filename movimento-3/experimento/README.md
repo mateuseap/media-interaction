@@ -5,6 +5,15 @@
 
 > **Versão final do projeto: [Rabisco](../rabisco/)**, no ar em https://rabisco.lab.mateuseap.com (slides em https://rabisco.lab.mateuseap.com/slides/).
 > O caminho da Testemunha até o Rabisco, com o que mudou e por quê, está em [`REGISTRO.md`](REGISTRO.md).
+>
+> **Entrega final (13/12):**
+> - [`REGISTRO.md`](REGISTRO.md): o que a turma fez, o que mudou e o que não mudou;
+> - [`PROCESSO.md`](PROCESSO.md): como foi feito, etapa por etapa;
+> - [`RELATORIO-COMPLETO.md`](RELATORIO-COMPLETO.md): o relatório da IA;
+> - [`HANDOFF.md`](HANDOFF.md): para outra IA continuar, com como rodar do zero;
+> - [`conversas/`](conversas/README.md), [`apresentacao/`](apresentacao/README.md) e [`divulgacao/`](divulgacao/TEXTO.md).
+>
+> **Para rodar o Rabisco numa máquina nova:** `cd movimento-3/rabisco && npm install --omit=optional && npm run serve`. Detalhes no [README do Rabisco](../rabisco/README.md#como-rodar-numa-máquina-nova).
 
 **Para jogar (A Testemunha, testada em 17/11):** https://testemunha.lab.mateuseap.com
 

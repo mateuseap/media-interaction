@@ -19,7 +19,7 @@ No jogo, isso vira uma medida: o tempo até a IA reconhecer, rodada a rodada, e 
 ## Tecnologia emergente, e por que não dá com tecnologia madura
 
 - Um classificador convolucional de 102 mil pesos (400 KB), treinado em 144 mil desenhos de 40 categorias do [Quick, Draw!](https://github.com/googlecreativelab/quickdraw-dataset) (Google, CC BY 4.0). Acerta 89,8% de 12 mil desenhos de validação que não viu no treino.
-- A inferência foi escrita à mão em TypeScript (`src/modelo.ts`), sem biblioteca: roda em qualquer celular, sem WebGPU e sem internet depois de carregar. Cada palpite leva cerca de 7 ms num notebook. A saída bate com o TensorFlow.js com diferença máxima de 0,0000003.
+- A inferência foi escrita à mão em TypeScript (`src/modelo.ts`), sem biblioteca: roda em qualquer celular, sem WebGPU e sem internet depois de carregar. Cada palpite leva cerca de 7 ms num notebook. A saída bate com o TensorFlow.js com diferença máxima de 0,0000002.
 - Com uma API de nuvem, 30 pessoas pedindo 5 palpites por segundo durante 25 segundos dariam 3.750 chamadas por rodada, com latência de rede em cada uma e cada traço registrado num servidor. Acompanhar o gesto em tempo real só é viável quando o modelo mora no aparelho.
 
 ## Como usar
@@ -53,8 +53,9 @@ No registro do telão, por pessoa e rodada: a palavra, se foi reconhecido, se o 
 | `src/modelo.ts` | A inferência da rede, escrita à mão |
 | `src/raster.ts` | Traços para imagem de 28×28, igual no treino e no celular |
 | `src/regras.ts` | Palavras, simplificação dos traços, pontos (com teste em `src/regras.test.ts`) |
-| `treino/` | Como baixar os dados e treinar de novo |
+| `treino/` | Como baixar os dados e treinar de novo; `log-do-treino.txt` é a saída do último treino |
 | `test/e2e.mjs` | Teste ponta a ponta: telão e três jogadores simulados |
+| `scripts/serve.mjs`, `scripts/analisar-registro.mjs` | Servidor local sem dependências, e os números do registro baixado no telão |
 | `package.json` | Dependências e comandos (`npm test`, `build`, `serve`, `e2e`, `treinar`) |
 | `slides/` | Slides da apresentação |
 
@@ -64,10 +65,10 @@ Precisa de Node.js 20 ou mais novo. Nada mais é obrigatório: o jogo é um site
 
 ```
 cd movimento-3/rabisco
-npm install --omit=optional   # mqtt, qrcode, esbuild, tsx, serve, playwright-core
+npm ci --omit=optional        # versões do package-lock.json: mqtt, qrcode, esbuild, tsx, playwright-core
 npm test                      # regras do jogo
 npm run build                 # gera app.js a partir de src/main.ts
-npm run serve                 # abre em http://localhost:8080 (telão em http://localhost:8080/?telao)
+npm run serve                 # servidor próprio em http://localhost:8080 (telão em /?telao)
 ```
 
 O `app.js`, os pesos da rede (`pesos.bin`, `pesos.json`) e o `index.html` já estão no repositório, então `npm run serve` funciona mesmo sem compilar. Os celulares precisam alcançar o mesmo endereço. Na rede local, troque `localhost` pelo IP do computador. Para a turma, use o site publicado.
@@ -75,18 +76,18 @@ O `app.js`, os pesos da rede (`pesos.bin`, `pesos.json`) e o `index.html` já es
 **Teste ponta a ponta** (telão e três jogadores simulados, que desenham traços reais do Quick, Draw!):
 
 ```
-npm run baixar-dados          # ~4 MB por categoria do Quick, Draw!, em treino/data/
+npm run baixar-dados          # ~4 MB por categoria, ~150 MB no total, em treino/data/
 CHROMIUM=/caminho/do/chrome npm run e2e
 ```
 
 ## Como treinar de novo
 
 ```
-npm install                   # inclui @tensorflow/tfjs-node (opcional, ~200 MB)
+npm install                   # inclui @tensorflow/tfjs-node (opcional, ~660 MB instalado)
 npm run baixar-dados
 npm run treinar               # ~14 min em 12 núcleos; grava pesos.bin, pesos.json e ref.json
 ```
 
-O `ref.json` guarda saídas de referência do TensorFlow.js para conferir `src/modelo.ts`. No último treino, a diferença máxima foi de 0,0000003.
+O `ref.json` guarda saídas de referência do TensorFlow.js para conferir `src/modelo.ts`. No último treino, a diferença máxima foi de 0,0000002.
 
 Não há senha, chave de API ou conta: o broker MQTT (`broker.emqx.io`) é público e não pede login.

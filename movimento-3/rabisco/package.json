@@ -6,7 +6,7 @@
   "scripts": {
     "build": "esbuild src/main.ts --bundle --format=esm --minify --target=es2020 --outfile=app.js",
     "test": "tsx src/regras.test.ts",
-    "serve": "serve -l 8080 .",
+    "serve": "node scripts/serve.mjs",
     "baixar-dados": "bash treino/baixar.sh",
     "treinar": "tsx treino/treinar.mjs",
     "e2e": "node test/e2e.mjs ."
@@ -17,7 +17,6 @@
   },
   "devDependencies": {
     "esbuild": "0.28.2",
-    "serve": "14.2.4",
     "tsx": "4.23.15",
     "playwright-core": "1.65.2"
   },

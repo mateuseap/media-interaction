@@ -53,25 +53,29 @@ O repositório é `github.com/mateuseap/media-interaction`, branch `master`, e n
 
 Requisitos: Node.js 20 ou mais novo e git. O Chrome ou o Chromium só são necessários para o teste ponta a ponta.
 
+**Todos os comandos abaixo rodam em `movimento-3/rabisco/`**, a pasta do jogo, e não nesta pasta (`movimento-3/experimento/`), onde está este arquivo.
+
 ```
 git clone https://github.com/mateuseap/media-interaction
 cd media-interaction/movimento-3/rabisco
-npm install --omit=optional     # sem o TensorFlow, que só é preciso para treinar
+npm ci --omit=optional          # versões travadas no package-lock.json; sem o TensorFlow, que só serve para treinar
 npm test                        # regras: imprime "regras ok"
 npm run build                   # recompila app.js
-npm run serve                   # http://localhost:8080 e http://localhost:8080/?telao
+npm run serve                   # servidor próprio, sem dependências: http://localhost:8080 e /?telao
 ```
+
+Com o `package-lock.json`, `npm run build` reproduz o `app.js` do repositório byte a byte. Se o `git status` mostrar o `app.js` modificado sem você ter mudado `src/`, as versões instaladas não são as do lock: rode `npm ci` de novo. O `npm audit` não aponta vulnerabilidades com essas versões.
 
 Para jogar: abra o telão numa aba e o jogo em outra (ou noutro aparelho), escreva um nome e clique em **Começar** no telão. Parâmetros do telão: `?sala=nome` (sala separada), `&seg=25` (segundos por rodada), `&rodadas=6`.
 
 Teste ponta a ponta:
 
 ```
-npm run baixar-dados            # cerca de 4 MB por categoria, em treino/data/
-CHROMIUM=/caminho/do/chrome npm run e2e
+npm run baixar-dados            # cerca de 4 MB por categoria, 40 categorias: ~150 MB em treino/data/
+CHROMIUM=$(command -v chromium || command -v chromium-browser || command -v google-chrome) npm run e2e
 ```
 
-O teste deve imprimir só linhas `ok` e terminar em "no page errors". Ele usa o broker MQTT público, então precisa de internet.
+O teste precisa de `treino/data/`: os jogadores simulados desenham traços reais do Quick, Draw!, lidos dali. Ele usa o `playwright-core`, que não baixa navegador, por isso a variável `CHROMIUM` aponta para um Chrome ou Chromium já instalado (no macOS, `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`). O teste deve imprimir só linhas `ok` e terminar em "no page errors". Ele usa o broker MQTT público, então precisa de internet, e grava prints em `test/shots/`.
 
 Treinar de novo: `npm install` (inclui `@tensorflow/tfjs-node`), `npm run baixar-dados` e `npm run treinar`. O treino leva cerca de 14 minutos em 12 núcleos e grava `pesos.bin`, `pesos.json` e `ref.json`.
 
@@ -93,9 +97,9 @@ Treinar de novo: `npm install` (inclui `@tensorflow/tfjs-node`), `npm run baixar
 
 ## 6. Próximos passos, em ordem
 
-1. Preencher a parte do Rabisco no `REGISTRO.md` com o JSON do telão (`historico`, `nTracos` e `confirmado` de cada entrada) e revisar a última linha.
+1. Preencher a parte do Rabisco no `REGISTRO.md` com o JSON do telão (`historico`, `nTracos` e `confirmado` de cada entrada) e revisar a última linha. O script `movimento-3/rabisco/scripts/analisar-registro.mjs` calcula os números a partir do JSON.
 2. Testar num celular Android e num iPhone de verdade, desenhando com o dedo.
-3. A comparação que o README do Rabisco propõe para outro semestre: uma versão em que a IA comenta cada traço contra outra em que ela só julga no fim.
+3. A comparação que o slide 13 do Rabisco propõe para outro semestre: uma versão em que a IA comenta cada traço contra outra em que ela só julga no fim.
 4. Separar o efeito da palavra do efeito da pessoa: sortear as mesmas palavras no começo e no fim do jogo, para que a queda de tempo não venha só de palavras mais fáceis.
 
 ## 7. Armadilhas conhecidas
@@ -116,4 +120,18 @@ Treinar de novo: `npm install` (inclui `@tensorflow/tfjs-node`), `npm run baixar
 
 ## 9. Teste do handoff
 
-*(preenchido depois do teste, abaixo)*
+**Quem testou:** um agente novo do Kiro CLI (subagente `general-task-execution`), sem nenhum contexto do projeto e sem poder falar com o autor, em 11/12. Ele recebeu só o endereço público do repositório e o pedido do enunciado: ler o `HANDOFF.md`, rodar o projeto e propor o próximo passo. Clonou o repositório numa pasta nova e não mexeu em nada fora dela.
+
+**O que aconteceu:** todos os comandos da seção 4 passaram no clone novo:
+- `npm install`, `npm test` ("regras ok") e `npm run build`;
+- o servidor respondendo 200 em `/` e em `/pesos.bin`;
+- o download de 153 MB de desenhos;
+- o teste ponta a ponta, com 15 linhas `ok`, duas rodadas e o telão confirmando todas as vitórias.
+
+**Onde ele se perdeu, e o que corrigi neste arquivo por causa disso:**
+1. Não estava dito que os comandos rodam em `movimento-3/rabisco/` e não na pasta deste arquivo. Agora está, no começo da seção 4.
+2. O `npm run build` num clone limpo deixava o `app.js` modificado, e o `npm install` criava um `package-lock.json` que não estava no repositório. Corrigi o projeto: o `package-lock.json` agora está no repositório, o `app.js` foi recompilado com essas versões e a seção 4 usa `npm ci` e explica o que fazer se o `app.js` aparecer modificado.
+3. O `npm install` avisava de 6 vulnerabilidades. Todas vinham do pacote `serve`, usado só como servidor local. Troquei por um servidor de 20 linhas sem dependências (`scripts/serve.mjs`), e o `npm audit` passou a não apontar nenhuma.
+4. O tamanho total do download (cerca de 150 MB), a dependência do teste em `treino/data/` e como achar o caminho do Chrome não estavam escritos. Agora estão.
+
+**O próximo passo que ele propôs:** preencher o `REGISTRO.md` com o JSON do telão, que só o aluno tem. Enquanto isso, deixar pronta no registro a estrutura da análise (mediana de tempo e número de traços na primeira metade contra a segunda, pelos campos `historico`, `nTracos` e `confirmado`). Depois disso, sortear as mesmas palavras no começo e no fim, para separar o efeito da palavra do efeito da pessoa. É a mesma ordem da seção 6.

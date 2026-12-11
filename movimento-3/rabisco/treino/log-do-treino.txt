@@ -1,0 +1,13 @@
+2026-12-09 23:52:31.330236: I tensorflow/core/util/util.cc:169] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-09 23:52:31.360522: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 AVX_VNNI FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+cat:3900 dog:3900 house:3900 tree:3900 sun:3900 car:3900 fish:3900 flower:3900 bicycle:3900 airplane:3900 apple:3900 banana:3900 umbrella:3900 star:3900 moon:3900 clock:3900 eye:3900 key:3900 guitar:3900 coffee cup:3900 pizza:3900 snake:3900 mushroom:3900 smiley face:3900 cloud:3900 lightning:3900 crown:3900 ladder:3900 hat:3900 shoe:3900 bird:3900 butterfly:3900 strawberry:3900 television:3900 bed:3900 book:3900 rainbow:3900 ice cream:3900 hand:3900 skull:3900 
+train 144000 val 12000
+epoca 1 val_acc 0.828 (123s)
+epoca 2 val_acc 0.860 (121s)
+epoca 3 val_acc 0.873 (117s)
+epoca 4 val_acc 0.880 (116s)
+epoca 5 val_acc 0.881 (118s)
+epoca 6 val_acc 0.897 (117s)
+epoca 7 val_acc 0.898 (117s)
+params 102312

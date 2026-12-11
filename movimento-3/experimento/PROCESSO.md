@@ -36,7 +36,7 @@ Onde a versão final mora: o link entregue no site aponta para esta pasta (`movi
 2. **O que pedi:** ao Claude Code, que analisasse os experimentos dos colegas no site e propusesse algo. Recusei várias propostas: "Cara, achei uma merda. O que mais gostaram foi o de BVGA"; "gostei do interrogatório, mas qual a visão de futuro?"; "achei uma merda, com jogo tava legal, mas vc ta muito preso a ia no celular" (conversa 01).
 3. **O que ela produziu:** o Fantasma da Chamada, um personagem com IA local que entra numa chamada do Meet (commit `78120fd`), depois em três fases e com voz local Piper (commit `2c47278`). Publicado no meu servidor (homelab).
 4. **O que aceitei:** o uso do meu servidor com subdomínio `.lab.mateuseap.com` ("mas minha preferencia eh hostear no homelab"), e a correção para o fantasma reagir a grosseria e não inventar pistas (commit `7324dbc`).
-5. **O que recusei:** a versão inteira, horas depois: "achei esse mto fraco, e n tem q ter 3 fases?" e, na madrugada de 17/11, "achei uma bela de uma merda, só chat, se bonecos" (conversa 02).
+5. **O que recusei ou mudei:** a primeira versão, na noite de 16/11: "segue, mas eu quero melhorar, achei esse mto fraco, e n tem q ter 3 fases?", o que gerou as três fases (`2c47278`). Depois, a versão inteira, na madrugada de 17/11: "cara, achei uma bela de uma merda, só chat, se bonecos" (conversa 02).
 6. **Como conferi:** testando eu mesmo no navegador. Por exemplo, avisei que "não ouço nada saindo da aba" (conversa 02).
 7. **Onde travei:** a turma só ia assistir ao fantasma, e a pergunta não dependia de a IA ser local. Saí trocando de experimento (etapa 4).
 
@@ -58,9 +58,9 @@ Onde a versão final mora: o link entregue no site aponta para esta pasta (`movi
 
 1. **O que eu queria:** um projeto para a primeira apresentação, às 8h de 26/11.
 2. **O que pedi:** "faz algum jogo legal, com interações com IA que geram itens"; depois algo em 3D, "tipo um krunker.io", "nivel cs2"; depois um jogo de cartas "tipo yugioh" (conversa 03).
-3. **O que ela produziu:** Forja-Mundo (sandbox 2D, commit `703b4a0`), Faz Aí (3D com física, `1ce66f6`), um FPS em 3D, um tabuleiro, um jogo de cartas e o Bichos (`211e3a2`, `2a3a9dd` e `2aeb049`).
+3. **O que ela produziu:** Forja-Mundo (sandbox 2D, commit `703b4a0`), Faz Aí (3D com física, `1ce66f6`), um FPS em 3D, o Juízo, um tabuleiro (Atalho Impossível), um jogo de cartas (Invoca) e, por fim, o Bichos (`211e3a2`, `2a3a9dd` e `2aeb049`). Também propôs uma sinuca, que não chegou a ser feita.
 4. **O que aceitei:** o Bichos, a partir da minha ideia: "a do bichinho é legal, algo tipo pokemon, imagina cada um com um pet na vila e da pra batalhar". E a tela de batalha com HP (`2aeb049`).
-5. **O que recusei:** quase tudo o que veio antes. "cara isso é uma merda, de verdade"; "esperei yu gi oh, recebi um negócio trash, parecendo um site de cartomante"; "cara que ideia merda essa da sinuca"; "Não entendi, por que você meteu um testemunha? Era pra ser algo separado" (conversa 03). Os motivos estão no README do Bichos: o 3D ficou caro e feio no prazo, e sem a IA local como personagem a pergunta se perdia.
+5. **O que recusei:** quase tudo o que veio antes. "cara isso é uma merda, de verdade"; "que juizo caralho, achei a ideia uma merda"; "esperei yu gi oh, recebi um negócio trash, parecendo um site de cartomante"; "cara que ideia merda essa da sinuca"; "Não entendi, por que você meteu um testemunha? Era pra ser algo separado" (conversa 03). Os motivos estão no README do Bichos: o 3D ficou caro e feio no prazo, e sem a IA local como personagem a pergunta se perdia.
 6. **Como conferi:** jogando com dois navegadores, sem erros de JavaScript. **Não conferi a IA de verdade:** os testes rodaram sem WebGPU, com as regras simples no lugar do modelo (`docs/sdd/ia-local-2031/progress.md`, "NÃO verificado: IA local de verdade").
 7. **Onde travei:** no tempo e no cansaço ("vai caralho, quero dormir"). Saí reaproveitando a vila da Testemunha.
 
@@ -82,14 +82,14 @@ Onde a versão final mora: o link entregue no site aponta para esta pasta (`movi
 2. **O que pedi:** ao Kiro CLI, construir, publicar no homelab e fazer os slides. Depois: "as quatro perguntas do professor no slide foi foda, quero que junte com o resto", "as quarto perguntas era mais pra eu me guiar", e "não tem QR code que abre o site", "quero vender o porque isso faz sentido, na visão de futuro" (conversa 04).
 3. **O que ela produziu:**
    - uma rede neural pequena, treinada no meu computador com 144 mil desenhos de 40 categorias do Quick, Draw! (Google), que acerta 89,8% dos desenhos de validação;
-   - a inferência escrita à mão em TypeScript, sem biblioteca, conferida contra o TensorFlow.js (diferença máxima de 0,0000003);
+   - a inferência escrita à mão em TypeScript, sem biblioteca, conferida contra o TensorFlow.js (diferença máxima de 0,0000002);
    - o jogo, o telão e o teste automatizado;
    - o deploy e os slides (commits `e9f70f8` e `dc364dc`).
 4. **O que aceitei:** a troca de um modelo de linguagem de cerca de 1 GB por uma rede de 400 KB treinada para uma tarefa só. Foi o que resolveu o problema das etapas 4 a 6: o modelo pesado não rodava para todos e podia ser trocado por regras.
 5. **O que recusei ou mudei:**
    - os primeiros slides, que punham as quatro perguntas do professor no centro; viraram um roteiro só meu ([`../rabisco/slides/roteiro.md`](../rabisco/slides/roteiro.md));
    - a falta de QR code nos slides;
-   - um modelo pronto de terceiros: o primeiro que a IA procurou estava fora do ar (erro 404, conversa 04), e ela treinou o próprio.
+   - usar um modelo pronto de terceiros: a IA não achou um publicado (as URLs que tentou deram 404, conversa 04) e treinou o próprio.
 6. **Como conferi:**
    - o teste automatizado (`../rabisco/test/e2e.mjs`): telão e três jogadores desenhando traços reais, duas rodadas, contra o site publicado;
    - os testes das regras (`npm test`);

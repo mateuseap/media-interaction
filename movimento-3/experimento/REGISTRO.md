@@ -47,7 +47,7 @@ A turma achou legal, mas não houve muitas reações além disso.
 
 ### No teste do Rabisco (apresentação final)
 
-Os números saem do registro baixado no telão ("Baixar registro") e entram aqui depois da aula:
+Os números saem do registro baixado no telão ("Baixar registro") e entram aqui depois da aula. Para calculá-los: `node movimento-3/rabisco/scripts/analisar-registro.mjs <arquivo>.json`.
 
 - Tempo mediano até o reconhecimento, por rodada: [preencher com o `historico` do JSON]
 - Primeira metade do jogo contra segunda metade: [preencher; o telão mostra essa comparação no fim]
