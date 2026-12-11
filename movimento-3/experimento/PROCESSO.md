@@ -101,7 +101,7 @@ Onde a versão final mora: o link entregue no site aponta para esta pasta (`movi
 
 1. **O que eu queria:** fechar o `REGISTRO.md` e a entrega final sem trocar o link do site, porque a troca mudaria a data de entrega registrada.
 2. **O que pedi:** ao Kiro CLI: "Mete bala, faz o que precisa. Não troca o link". Depois, contei de memória o que aconteceu no teste da Testemunha e no Bichos (conversa 04).
-3. **O que ela produziu:** o [`REGISTRO.md`](REGISTRO.md) com marcas **[preencher]** onde só eu sabia a resposta, este arquivo, as conversas exportadas, os PDFs, a divulgação, o relatório e o handoff (conversa 05).
+3. **O que ela produziu:** o [`REGISTRO.md`](REGISTRO.md), primeiro com marcas **[preencher]** onde só eu sabia a resposta, depois preenchido com o que eu contei, este arquivo, as conversas exportadas, os PDFs, a divulgação, o relatório e o handoff (conversa 05).
 4. **O que aceitei:** a estrutura do registro e a recusa da IA de inventar observações. Ela deixou 16 marcas em vez de chutar o que a turma fez.
 5. **O que recusei ou corrigi:** na capa da divulgação, a primeira versão mostrava porcentagens de acerto escritas à mão ("É sol 98%"). Foram trocadas pelas porcentagens que a rede calcula de verdade para cada desenho (conversa 05).
 6. **Como conferi:** cada link e arquivo citado aqui foi aberto. Os PDFs foram gerados dos commits indicados. O handoff foi testado por outro agente sem contexto (ver o fim do [`HANDOFF.md`](HANDOFF.md)).
@@ -113,14 +113,14 @@ Onde a versão final mora: o link entregue no site aponta para esta pasta (`movi
 
 | Ferramenta | Para quê | Custo registrado |
 |---|---|---|
-| **Claude Code** (modelos `claude-opus-5-5` e `claude-sonnet-5`, segundo as sessões) | Etapas 1 a 5: ideias, Fantasma, Testemunha, explorações, Bichos | As três sessões registram um custo equivalente de API de **US$ 105,26, US$ 114,21 e US$ 76,13** (US$ 295,60 no total), no campo `totalCostUSD` dos arquivos de sessão. **A confirmar por meap:** se isso foi cobrado de fato ou coberto por assinatura. |
-| **Modelos `gpt-5.6-terra` e `gpt-5.6-sol`** dentro do Claude Code | Parte das respostas das sessões 01 (131 mensagens) e 03 (464 mensagens) | Indica que a cota do Claude acabou e o 9Router, um gateway de IA no meu servidor, desviou para outro provedor. **A confirmar por meap.** |
-| **Kiro CLI** (modelo "Auto") | Etapas 6 a 8 | Créditos do Kiro. **A confirmar por meap:** quanto foi gasto. |
+| **Claude Code** (modelos `claude-opus-5-5` e `claude-sonnet-5`, segundo as sessões) | Etapas 1 a 5: ideias, Fantasma, Testemunha, explorações, Bichos | Coberto por assinaturas, sem cobrança por uso. Eu não medi o gasto. Tenho duas assinaturas de US$ 20, mais o OpenCode Go e o ChatGPT de US$ 20. As três sessões registram um custo equivalente de API de **US$ 105,26, US$ 114,21 e US$ 76,13** (US$ 295,60), no campo `totalCostUSD` dos arquivos de sessão: é o que custaria pagando por uso, e não o que paguei. |
+| **Modelos `gpt-5.6-terra` e `gpt-5.6-sol`** dentro do Claude Code | Parte das respostas das sessões 01 (131 mensagens) e 03 (464 mensagens) | Indica que a cota do Claude acabou em alguns momentos e o 9Router, um gateway de IA no meu servidor, desviou para outro provedor, coberto pelas mesmas assinaturas. Não medi quando nem quanto. |
+| **Kiro CLI** (modelo "Auto") | Etapas 6 a 8 | Créditos do Kiro. Não medi quanto foi gasto. |
 | **WebLLM** com Qwen2.5 1.5B e 0.5B | A mente das testemunhas e dos bichos, no navegador | Grátis. |
 | **TensorFlow.js para Node** | Treinar a rede do Rabisco, no meu computador (cerca de 14 minutos) | Grátis. |
 | **Quick, Draw! dataset** (Google, CC BY 4.0) | Os desenhos de treino | Grátis. |
 | **Broker MQTT público** (`broker.emqx.io`) | A rede da sala | Grátis. |
-| **Meu servidor (homelab)**, k3s e ArgoCD | Publicar todos os experimentos | Já existia; o custo da VPS não é do projeto. **A confirmar por meap**, se quiser declarar. |
+| **Meu servidor (homelab)**, k3s e ArgoCD | Publicar todos os experimentos | Já existia antes da disciplina e serve outros projetos; não separei o custo. |
 
 ## O que não foi para a IA
 
@@ -137,11 +137,11 @@ Onde a versão final mora: o link entregue no site aponta para esta pasta (`movi
 - **O mais difícil foi fazer a IA local ser o centro do experimento.** Nas primeiras versões, o modelo de linguagem era grande demais para o computador de todo mundo. Quando ele falhava, regras simples faziam o papel dele e o jogo continuava, sinal de que a pergunta não dependia da IA local. O Rabisco resolveu isso trocando o tipo de IA, e não o jogo.
 - **A IA inventava fatos** (Testemunha). Resolvemos tirando os fatos do modelo e deixando só a forma de falar com ele.
 - **Pivotar várias vezes de madrugada** (26/11 e 09/12) gerou experimentos que funcionavam e que eu não queria. Faria diferente: escolher a ideia em uma linha antes de deixar a IA construir, como no fim de 09/12.
-- **Registrar o teste.** O registro baixado de 17/11 saiu quase vazio. No Rabisco, o registro é baixado do telão, com tudo o que a turma fez.
+- **Registrar o teste.** O registro baixado de 17/11 saiu quase vazio, e o do Rabisco, em 10/12, não foi baixado. Nas duas vezes, o dado ficou na tela. Faria diferente: baixar o registro antes de fechar o telão, ou fazer o telão salvar sozinho.
 
 ## O que eu ainda não sei
 
 - **Se a IA local da Testemunha e do Bichos rodou bem para a turma.** Eu não testei num computador com WebGPU antes de 26/11, e o registro de 17/11 tem 3 eventos.
-- **O resultado do Rabisco com a turma.** Os números saem do registro baixado no telão em 10/12 e ainda estão a preencher no `REGISTRO.md`.
+- **O resultado do Rabisco com a turma.** Ele foi apresentado na apresentação final (10/12), mas o registro do telão não foi baixado. Não tenho os números, e as hipóteses não foram testadas.
 - **Se o tempo até o reconhecimento cai porque as pessoas aprendem a desenhar para a máquina, ou só porque as palavras sorteadas eram mais fáceis.** O jogo não separa as duas coisas. Com uma turma pequena, eu confio pouco numa resposta à pergunta sobre o futuro: serve para ver padrão, não para provar.
 - **Os detalhes de como a rede foi treinada.** Entendo o que ela faz, mas não escrevi o código do treino nem da inferência: ele foi gerado pela IA e conferido por testes.

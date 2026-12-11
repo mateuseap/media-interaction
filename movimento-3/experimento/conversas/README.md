@@ -21,7 +21,7 @@ As conversas que fizeram o movimento 3, exportadas para Markdown com [`exportar.
 
 - **O começo do semestre (atividades 01 e 03, até 06/10):** não achei sessões dessa época neste computador. Elas não são do movimento 3.
 - **As sub-tarefas (subagentes) do Claude Code de outubro:** estão nos arquivos originais em `~/.claude/projects/` e não foram exportadas, porque repetem o que a sessão principal conta.
-- **A confirmar por meap:** se alguma parte do movimento 3 teve ajuda de ChatGPT, Gemini ou Claude no navegador, os links de compartilhamento vão em `LINKS.md`, nesta pasta.
+- **Chats no navegador** (ChatGPT e similares): se houve algum, não está neste computador, e não tenho os links.
 
 ## Como exportar de novo
 

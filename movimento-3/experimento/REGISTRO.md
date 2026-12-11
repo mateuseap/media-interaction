@@ -12,7 +12,7 @@ Este registro cobre o caminho inteiro do movimento 3, que passou por várias ver
 | Bichos | apresentação de 26/11 | [`../bichos/`](../bichos/), https://bichos.lab.mateuseap.com | Quando a sua IA age por você, com o que aprendeu de você, o que ela faz ainda é você? |
 | **Rabisco (versão final)** | apresentação final | [`../rabisco/`](../rabisco/), https://rabisco.lab.mateuseap.com | Quando a IA acompanha cada gesto, de graça, as pessoas passam a criar para ela? |
 
-Nas seções abaixo, as marcas **[preencher]** indicam observações que só eu (meap) posso dar, porque vêm do que vi nos testes. Não estão registradas em nenhum arquivo. O registro baixado no teste de 17/11 tem só a minha entrada e 3 eventos, então não serve de fonte.
+As observações abaixo vêm do que eu (meap) lembro dos testes, porque não ficaram registradas em nenhum arquivo. O registro baixado no teste de 17/11 tem só a minha entrada e 3 eventos, então não serve de fonte.
 
 ---
 
@@ -47,13 +47,11 @@ A turma achou legal, mas não houve muitas reações além disso.
 
 ### No teste do Rabisco (apresentação final)
 
-Os números saem do registro baixado no telão ("Baixar registro") e entram aqui depois da aula. Para calculá-los: `node movimento-3/rabisco/scripts/analisar-registro.mjs <arquivo>.json`.
+O Rabisco foi apresentado na apresentação final, em 10/12. **O registro do telão ("Baixar registro") não foi baixado**, então não há dados do uso pela turma: o tempo até o reconhecimento por rodada, a comparação entre o começo e o fim, o número de traços e as vitórias não confirmadas.
 
-- Tempo mediano até o reconhecimento, por rodada: [preencher com o `historico` do JSON]
-- Primeira metade do jogo contra segunda metade: [preencher; o telão mostra essa comparação no fim]
-- Número de traços por desenho, no começo e no fim: [preencher com o `nTracos` do `registro`]
-- Vitórias que o celular deu e o telão não confirmou: [preencher, entradas com `"confirmado": false`]
-- O que a turma fez que eu não esperava: [preencher]
+Sem esses números, as hipóteses escritas antes (H1 a H3, no [README do Rabisco](../rabisco/README.md#o-que-eu-espero-que-aconteça)) não foram nem confirmadas nem refutadas. É o mesmo problema do teste da Testemunha, que só guardou 3 eventos: nas duas sessões com a turma, o dado ficou na tela e não foi salvo.
+
+Numa próxima vez, quem conduz precisa baixar o registro antes de fechar o telão. O script `node movimento-3/rabisco/scripts/analisar-registro.mjs <arquivo>.json` já calcula os números a partir dele.
 
 ---
 
@@ -92,4 +90,4 @@ Não houve reação da turma que eu tenha decidido não seguir. No Bichos, as re
 
 ---
 
-**A pergunta sobre o futuro ficou mais clara, mais confusa, ou mudou?** Mudou. Comecei perguntando de quem é o que a IA local sabe (posse e memória) e terminei perguntando quem se adapta a quem quando a IA local acompanha tudo de graça (o processo, não o resultado). [revisar esta linha depois do teste do Rabisco]
+**A pergunta sobre o futuro ficou mais clara, mais confusa, ou mudou?** Mudou. Comecei perguntando de quem é o que a IA local sabe (posse e memória) e terminei perguntando quem se adapta a quem quando a IA local acompanha tudo de graça (o processo, não o resultado). A nova pergunta ficou mais clara, mas ainda sem resposta: o registro do teste do Rabisco não foi guardado.

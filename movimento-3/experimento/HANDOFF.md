@@ -86,8 +86,7 @@ Treinar de novo: `npm install` (inclui `@tensorflow/tfjs-node`), `npm run baixar
 - a rede, com 89,8% em 12 mil desenhos de validação.
 
 **Pela metade:**
-- o `REGISTRO.md` ainda tem marcas **[preencher]** para os números do Rabisco com a turma. Eles saem do JSON baixado no telão em 10/12, que o aluno ainda não passou. **A confirmar.**
-- `PROCESSO.md` e `apresentacao/README.md` têm itens "a confirmar por meap" (custos, qual foi a apresentação final de 30 minutos).
+- **Não há dados da sessão com a turma.** O Rabisco foi apresentado na apresentação final (10/12), mas o registro do telão não foi baixado. As hipóteses H1 a H3 não foram testadas.
 
 **Não verificado:**
 - o toque num celular de verdade (só houve emulação do Chromium);
@@ -97,7 +96,7 @@ Treinar de novo: `npm install` (inclui `@tensorflow/tfjs-node`), `npm run baixar
 
 ## 6. Próximos passos, em ordem
 
-1. Preencher a parte do Rabisco no `REGISTRO.md` com o JSON do telão (`historico`, `nTracos` e `confirmado` de cada entrada) e revisar a última linha. O script `movimento-3/rabisco/scripts/analisar-registro.mjs` calcula os números a partir do JSON.
+1. Fazer o telão guardar o registro sozinho, por exemplo no `localStorage` a cada rodada e com download automático no fim, para não perder os dados de novo. Depois, rodar uma sessão com pessoas e analisar o JSON com `movimento-3/rabisco/scripts/analisar-registro.mjs`.
 2. Testar num celular Android e num iPhone de verdade, desenhando com o dedo.
 3. A comparação que o slide 13 do Rabisco propõe para outro semestre: uma versão em que a IA comenta cada traço contra outra em que ela só julga no fim.
 4. Separar o efeito da palavra do efeito da pessoa: sortear as mesmas palavras no começo e no fim do jogo, para que a queda de tempo não venha só de palavras mais fáceis.
@@ -135,3 +134,5 @@ Treinar de novo: `npm install` (inclui `@tensorflow/tfjs-node`), `npm run baixar
 4. O tamanho total do download (cerca de 150 MB), a dependência do teste em `treino/data/` e como achar o caminho do Chrome não estavam escritos. Agora estão.
 
 **O próximo passo que ele propôs:** preencher o `REGISTRO.md` com o JSON do telão, que só o aluno tem. Enquanto isso, deixar pronta no registro a estrutura da análise (mediana de tempo e número de traços na primeira metade contra a segunda, pelos campos `historico`, `nTracos` e `confirmado`). Depois disso, sortear as mesmas palavras no começo e no fim, para separar o efeito da palavra do efeito da pessoa. É a mesma ordem da seção 6.
+
+Depois do teste, o aluno confirmou que o JSON da sessão de 10/12 não foi baixado e não existe. Por isso, o primeiro próximo passo da seção 6 passou a ser fazer o telão guardar o registro sozinho.

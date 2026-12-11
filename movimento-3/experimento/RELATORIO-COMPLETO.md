@@ -38,7 +38,7 @@ Do mapa do professor veio a raiz "a inferência vira recurso local não medido",
 
 ## 2. Cronologia
 
-As datas dos commits estão no fuso de Recife (UTC−3). O repositório tem 74 commits até 10/12, mais os desta entrega.
+As datas dos commits estão no fuso de Recife (UTC−3). O repositório tem 74 commits até 10/12, mais os desta entrega (77 no total ao fechar este relatório).
 
 | Data | O que aconteceu | Commits |
 |---|---|---|
@@ -55,7 +55,7 @@ As datas dos commits estão no fuso de Recife (UTC−3). O repositório tem 74 c
 | 08/12 | Data combinada para a apresentação final, que foi feriado (segundo `apresentacao/README.md`). | — |
 | 09/12 (noite) | Bichos v2 e Sósia, ambos recusados, e o Rabisco: treino e jogo. O deploy veio depois do commit, pelos PRs #333 e #334 do homelab. | `566a398`, `341474b`, `e9f70f8` (10/12, 00:12) |
 | 10/12 (madrugada) | Slides do Rabisco reescritos como narrativa, com QR codes; `REGISTRO.md`. | `dc364dc`, `e9526a2`, `2f0494d` |
-| 10/12 | Apresentação com o Rabisco. [não sei: o horário, como foi, e se foi a de 5 ou a de 30 minutos] | — |
+| 10/12 | **Apresentação final**, com os slides do Rabisco (confirmado por meap). O registro do telão não foi baixado. [não sei: o horário e como a turma reagiu] | — |
 | 11/12 | Esta entrega: conversas, PDFs, divulgação, processo, handoff, este relatório, `package.json` e teste ponta a ponta do Rabisco. | `f87dacb` em diante |
 
 [comprovado: `git log`; `docs/sdd/ia-local-2031/progress.md`; conversas]
@@ -202,13 +202,13 @@ O `PROCESSO.md` tem a versão de cada etapa no formato do enunciado. Este resumo
 
   Mudou por causa disso: a troca para um experimento em que a IA participa mais (Bichos). Não mudou: a IA rodando no aparelho, a vila e a sala multiplayer (`REGISTRO.md`).
 - **Bichos, 26/11:** "a turma achou legal", com poucas reações (`REGISTRO.md`).
-- **Rabisco, 10/12:** [não sei]. O registro baixado do telão não está no repositório, e o `REGISTRO.md` tem as marcas **[preencher]** para ele.
+- **Rabisco, 10/12 (apresentação final):** sem dados. Segundo meap, o registro do telão não foi baixado, e não há observações escritas da sessão (`REGISTRO.md`).
 
 ## 8. Resultados e o que se aprendeu
 
 - **Sobre a tecnologia:** o que o aparelho faz bem hoje não é rodar um modelo de linguagem grande, e sim uma tarefa estreita, rápida e contínua. Uma rede de 400 KB faz em cerca de 7 ms, num notebook, o que um modelo de 1 GB não faria no celular de todo mundo. É a principal lição do caminho, e está nos slides 4 e 5 do Rabisco. [comprovado como medição; a generalização é **suposição**]
 - **Sobre a pergunta da Testemunha:** ela não chegou a ser testada. As ferramentas de posse (apagar e desligar) quase não foram usadas, porque o mistério se resolveu antes (`REGISTRO.md`). [comprovado pelo relato do aluno]
-- **Sobre a pergunta do Rabisco:** [não sei]. Não há dados da turma no repositório. As hipóteses escritas antes estão no README do Rabisco:
+- **Sobre a pergunta do Rabisco:** sem resposta. O registro da sessão de 10/12 não foi guardado, então as hipóteses escritas antes, no README do Rabisco, não foram testadas:
   - H1: o tempo mediano até o reconhecimento cai;
   - H2: o número de traços cai;
   - H3: a turma tenta enganar a IA.
@@ -227,10 +227,10 @@ O `PROCESSO.md` tem a versão de cada etapa no formato do enunciado. Este resumo
 ## 10. Custos
 
 - **Dinheiro:**
-  - as três sessões do Claude Code registram um custo equivalente de API de US$ 105,26, US$ 114,21 e US$ 76,13 (US$ 295,60), no campo `totalCostUSD` dos arquivos de sessão. [comprovado como registro; **não sei** se foi cobrado ou coberto por assinatura]
-  - Kiro CLI: créditos. [não sei quanto]
+  - as três sessões do Claude Code registram um custo equivalente de API de US$ 105,26, US$ 114,21 e US$ 76,13 (US$ 295,60), no campo `totalCostUSD` dos arquivos de sessão. Segundo meap, nada disso foi cobrado por uso: foi coberto por assinaturas (duas de US$ 20, mais o OpenCode Go e o ChatGPT de US$ 20), e o gasto real não foi medido;
+  - Kiro CLI: créditos, não medidos;
   - O resto é grátis: WebLLM, Qwen, TensorFlow.js, Quick, Draw!, broker público. O servidor já existia.
-- **Cotas:** as sessões 01 e 03 têm respostas de modelos `gpt-5.6-terra` (131) e `gpt-5.6-sol` (464), além dos Claude. [suposição: a cota do Claude acabou e o gateway 9Router, no servidor do aluno, desviou para outro provedor]
+- **Cotas:** as sessões 01 e 03 têm respostas de modelos `gpt-5.6-terra` (131) e `gpt-5.6-sol` (464), além dos Claude. [suposição: a cota do Claude acabou em alguns momentos e o gateway 9Router, no servidor do aluno, desviou para outro provedor, dentro das assinaturas citadas]
 - **Tempo:**
   - as sessões registram, no campo `totalDuration`, 91.101.194 ms, 26.646.007 ms e 31.666.128 ms (cerca de 25 h, 7,4 h e 8,8 h de tempo ativo; as duas primeiras se estendem por semanas no calendário);
   - o trabalho concentrou-se em madrugadas (16 e 17/11, 26/11, 09 e 10/12);
@@ -238,11 +238,9 @@ O `PROCESSO.md` tem a versão de cada etapa no formato do enunciado. Este resumo
 
 ## 11. O que ficou por fazer
 
-1. Os números do Rabisco com a turma no `REGISTRO.md`, a partir do JSON baixado no telão em 10/12.
-2. Os itens "a confirmar por meap": custos, a apresentação final de 30 minutos, gravações e links de outras conversas.
-3. A seção "O que corrigi neste relatório", logo abaixo, revisada pelo aluno.
-4. Um teste com celulares de verdade.
-5. As ideias do slide 13 do Rabisco para outro semestre:
+1. Uma sessão com pessoas em que o registro do telão seja guardado. Melhor ainda: fazer o telão guardar o registro sozinho, porque nas duas sessões com a turma o dado se perdeu.
+2. Um teste com celulares de verdade.
+3. As ideias do slide 13 do Rabisco para outro semestre:
    - comparar uma IA que comenta cada traço com uma que só julga no fim;
    - ajustar a rede no aparelho, com os desenhos de cada pessoa.
 
@@ -275,4 +273,12 @@ O `PROCESSO.md` tem a versão de cada etapa no formato do enunciado. Este resumo
 
 A revisão também encontrou um número errado fora deste relatório: `README.md` do Rabisco e `PROCESSO.md` diziam 0,0000003 de diferença contra o TensorFlow.js, e o log mostra 2,09 × 10⁻⁷. Os dois foram corrigidos.
 
-**Revisão de meap:** *(a preencher: o que a IA errou, exagerou ou inventou, e como ficou)*
+**Revisão final.** meap pediu ao Kiro para fazer esta revisão por ele, em 11/12, depois de responder às perguntas que a IA deixou abertas. O que mudou nessa revisão:
+
+1. **A apresentação final.** O relatório dizia "não sei se foi a de 5 ou a de 30 minutos". Segundo meap, a apresentação final foi em 10/12, com os slides do Rabisco. A cronologia e a seção 7 foram corrigidas.
+2. **Os resultados do Rabisco.** O relatório tratava os números da sessão com a turma como "a preencher", esperando um registro. Segundo meap, o registro não foi baixado e não existe. As seções 7, 8 e 11 passaram a dizer que não há dados e que as hipóteses não foram testadas, em vez de prometer números.
+3. **Os custos.** O relatório deixava em aberto se os US$ 295,60 foram cobrados. Segundo meap, foram cobertos por assinaturas, e o gasto real e os créditos do Kiro não foram medidos. Agora a seção 10 diz isso, e o valor aparece só como equivalente de API.
+4. **Outras conversas.** Não há chats de navegador neste computador, como registra `conversas/README.md`.
+5. **O que ficou por fazer:** a lista foi refeita sem os itens que dependiam dessas respostas.
+
+O resto do texto foi relido contra o repositório depois da revisão automática, e não achei outros erros. Ficam como limites declarados, e não como erros: os marcadores [suposição] e [não sei] que sobraram, como o horário e a reação da turma em 10/12 e os motivos não escritos de algumas escolhas técnicas.
