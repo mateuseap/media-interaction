@@ -29,6 +29,7 @@ const REGRAS = [
   [/~?\/home\/mateuseap/g, '~'],
   [/\b(mateuseap-)?jusfy\b/gi, '[trabalho]'],
   [/\bjusbank\b/gi, '[trabalho]'],
+  [/boleto|R\\?\$ ?\\?\??511|511,91/gi, '[pessoal]'],
 ];
 export const redigir = (s) => REGRAS.reduce((t, [r, v]) => t.replace(r, v), String(s ?? ''));
 const cortar = (s, n) => (s.length > n ? `${s.slice(0, n)}… [${s.length - n} caracteres cortados]` : s);
