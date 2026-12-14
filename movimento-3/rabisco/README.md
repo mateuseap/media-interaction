@@ -2,13 +2,15 @@
 
 *CIN0055, Tendências em Mídia e Interação, CIn/UFPE. meap (Mateus Elias), tema 16: IA local no dispositivo e no navegador.*
 
-**Para jogar:** https://rabisco.lab.mateuseap.com (qualquer celular ou computador com navegador recente).
-**Telão:** https://rabisco.lab.mateuseap.com/?telao (`&seg=25` muda o tempo da rodada, `&rodadas=6` o número de rodadas, `?sala=nome` cria uma sala separada).
+**Para jogar:** https://rabisco.lab.mateuseap.com (qualquer celular ou computador com navegador recente). Crie uma sala e mande o link, ou entre com o código de alguém.
+**Telão (aula):** https://rabisco.lab.mateuseap.com/?telao (`&seg=25` muda o tempo da rodada, `&rodadas=6` o número de rodadas, `?sala=nome` cria uma sala separada).
 **Slides:** https://rabisco.lab.mateuseap.com/slides/
 
 ## O que é
 
-O telão sorteia uma palavra e todo mundo desenha ao mesmo tempo no celular. Uma rede neural pequena, que roda no próprio celular, olha o desenho cinco vezes por segundo e diz o que acha que é. Quando ela reconhece a palavra, a pessoa pontua; quem for reconhecido mais rápido ganha mais. O telão mostra todos os desenhos ao vivo, com o palpite de cada IA, e confere cada vitória rodando a mesma rede de novo.
+A cada rodada, todo mundo desenha a mesma palavra ao mesmo tempo no celular. Uma rede neural pequena, que roda no próprio celular, olha o desenho cinco vezes por segundo e diz o que acha que é. Quando ela reconhece a palavra, a pessoa pontua; quem for reconhecido mais rápido ganha mais. No fim de cada rodada, todos os celulares mostram os desenhos da sala, o que a IA achou de cada um e o placar.
+
+Cada sala tem um anfitrião, que marca o tempo e confere cada vitória rodando a mesma rede de novo. Na aula, o anfitrião é o telão, que também mostra todos os desenhos ao vivo. Entre amigos, é o celular de quem criou a sala. Se o anfitrião sai, a sala passa para outro jogador, que continua a partida.
 
 ## A pergunta sobre o futuro
 
@@ -23,6 +25,10 @@ No jogo, isso vira uma medida: o tempo até a IA reconhecer, rodada a rodada, e 
 - Com uma API de nuvem, 30 pessoas pedindo 5 palpites por segundo durante 25 segundos dariam 3.750 chamadas por rodada, com latência de rede em cada uma e cada traço registrado num servidor. Acompanhar o gesto em tempo real só é viável quando o modelo mora no aparelho.
 
 ## Como usar
+
+**Entre amigos:** escreva o nome, toque em **Criar sala** e mande o link (ou o código de 5 letras). Quem criou escolhe o número de rodadas e o tempo e toca em **Começar partida**. No fim, **Jogar de novo** volta todo mundo para a sala. O botão 🔊 liga e desliga os sons.
+
+**Na aula, com projetor:**
 
 1. Abra o telão no projetor: `/?telao`.
 2. A turma entra pelo QR code e escreve o nome. Enquanto espera, cada um pode desenhar livre para ver a IA chutando.
@@ -49,12 +55,14 @@ No registro do telão, por pessoa e rodada: a palavra, se foi reconhecido, se o 
 |---|---|
 | `index.html`, `app.js` | O jogo (celular e telão) e o bundle compilado |
 | `pesos.bin`, `pesos.json` | Os pesos da rede e a lista de categorias |
-| `src/main.ts` | Rede da sala, quadro de desenho, telão |
+| `src/main.ts` | Rede da sala, anfitrião (relógio, conferência, placar), quadro de desenho, telas do celular e telão |
+| `src/som.ts` | Efeitos sonoros sintetizados com Web Audio, sem arquivos de áudio |
+| `icone.svg`, `manifest.webmanifest` | Logo, favicon e o manifesto para instalar na tela inicial |
 | `src/modelo.ts` | A inferência da rede, escrita à mão |
 | `src/raster.ts` | Traços para imagem de 28×28, igual no treino e no celular |
-| `src/regras.ts` | Palavras, simplificação dos traços, pontos (com teste em `src/regras.test.ts`) |
+| `src/regras.ts` | Palavras, simplificação dos traços, pontos, códigos de sala e ranking (com teste em `src/regras.test.ts`) |
 | `treino/` | Como baixar os dados e treinar de novo; `log-do-treino.txt` é a saída do último treino |
-| `test/e2e.mjs` | Teste ponta a ponta: telão e três jogadores simulados |
+| `test/e2e.mjs` | Teste ponta a ponta: telão com três jogadores, e uma sala só de celulares com troca de anfitrião |
 | `scripts/serve.mjs`, `scripts/analisar-registro.mjs` | Servidor local sem dependências, e os números do registro baixado no telão |
 | `package.json` | Dependências e comandos (`npm test`, `build`, `serve`, `e2e`, `treinar`) |
 | `slides/` | Slides da apresentação |
@@ -73,7 +81,7 @@ npm run serve                 # servidor próprio em http://localhost:8080 (tel�
 
 O `app.js`, os pesos da rede (`pesos.bin`, `pesos.json`) e o `index.html` já estão no repositório, então `npm run serve` funciona mesmo sem compilar. Os celulares precisam alcançar o mesmo endereço. Na rede local, troque `localhost` pelo IP do computador. Para a turma, use o site publicado.
 
-**Teste ponta a ponta** (telão e três jogadores simulados, que desenham traços reais do Quick, Draw!):
+**Teste ponta a ponta** (telão com três jogadores, depois uma sala criada no celular; os jogadores simulados desenham traços reais do Quick, Draw!):
 
 ```
 npm run baixar-dados          # ~4 MB por categoria, ~150 MB no total, em treino/data/

@@ -1,0 +1,11 @@
+{
+  "name": "Rabisco: desenhe contra a IA do seu celular",
+  "short_name": "Rabisco",
+  "description": "Jogo de desenho em grupo julgado por uma rede neural que roda no próprio celular.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff7e8",
+  "theme_color": "#fff7e8",
+  "icons": [{ "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

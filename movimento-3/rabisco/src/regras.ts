@@ -47,3 +47,15 @@ export function resumo(feitos: { ms: number | null }[]) {
   const mediana = ok.length ? (ok.length % 2 ? ok[(ok.length - 1) / 2] : (ok[ok.length / 2 - 1] + ok[ok.length / 2]) / 2) : null;
   return { total: feitos.length, reconhecidos: ok.length, mediana };
 }
+
+// Room codes: 5 characters without look-alikes (no i, l, o, 0, 1), about 28 million codes.
+const LETRAS = 'abcdefghjkmnpqrstuvwxyz23456789';
+export const codigoSala = (rnd = Math.random) => Array.from({ length: 5 }, () => LETRAS[Math.floor(rnd() * LETRAS.length)]).join('');
+export const normalizarSala = (x: unknown) => String(x ?? '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24);
+// A stable color per player, so the same person keeps the same avatar on every phone.
+export const CORES = ['#ff5d8f', '#3a86ff', '#06d6a0', '#ffd23f', '#9b5de5', '#fb5607', '#00bbf9', '#8ac926'];
+export function corDe(id: string) { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return CORES[h % CORES.length]; }
+// Ranking: points, then hits, then name, so ties always come out in the same order on every phone.
+export function classificar(placar: Record<string, { nome: string; pontos: number; acertos: number }>) {
+  return Object.entries(placar).map(([id, p]) => ({ id, ...p })).sort((a, b) => b.pontos - a.pontos || b.acertos - a.acertos || a.nome.localeCompare(b.nome));
+}

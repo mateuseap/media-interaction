@@ -24,7 +24,8 @@ O repositório é `github.com/mateuseap/media-interaction`, branch `master`, e n
 | `movimento-3/experimento/` | **Pasta da entrega.** A Testemunha (versão testada com a turma em 17/11) e os arquivos da entrega final: `README.md`, `REGISTRO.md`, `PROCESSO.md`, `RELATORIO-COMPLETO.md`, este `HANDOFF.md`, `conversas/`, `apresentacao/` e `divulgacao/`. |
 | `movimento-3/experimento/index.html`, `app.js`, `src/` | O jogo da Testemunha (Phaser, WebLLM, MQTT). `fantasma.html` é a versão anterior, o Fantasma da Chamada. |
 | `movimento-3/rabisco/` | **Versão final do experimento.** |
-| `movimento-3/rabisco/src/main.ts` | Rede da sala (MQTT), quadro de desenho, palpites e telão. |
+| `movimento-3/rabisco/src/main.ts` | Rede da sala (MQTT), anfitrião (`Anfitriao`: relógio, conferência, placar, troca de anfitrião), quadro de desenho, telas do celular e telão. |
+| `movimento-3/rabisco/src/som.ts` | Sons sintetizados com Web Audio. |
 | `movimento-3/rabisco/src/modelo.ts` | A inferência da rede, escrita à mão: três blocos de convolução 3×3 com max-pool e duas camadas densas. |
 | `movimento-3/rabisco/src/raster.ts` | Transforma traços na imagem de 28×28 que a rede lê. É o mesmo código no treino e no celular. |
 | `movimento-3/rabisco/src/regras.ts` | Palavras em português, simplificação dos traços, validação, pontos e resumo da rodada. |
@@ -44,7 +45,7 @@ O repositório é `github.com/mateuseap/media-interaction`, branch `master`, e n
 2. **O experimento observa pessoas, não mede a máquina.** O professor cortou as ideias que mediam velocidade ou qualidade do modelo, porque esses números mudam com o hardware (`movimento-3/ideias.md`, topo). O Rabisco mede o tempo até o reconhecimento para ver se as pessoas mudam o jeito de desenhar.
 3. **Rede pequena, treinada para uma tarefa, sem biblioteca no navegador.** As versões com LLM (1 GB, WebGPU) não rodavam para todos e podiam ser trocadas por regras sem mudar o jogo. Não troque `src/modelo.ts` por TensorFlow.js ou ONNX no navegador sem motivo: o bundle ficaria muito maior e passaria a depender de WebGL ou WASM.
 4. **`src/raster.ts` é o mesmo no treino e no celular.** Se mudar como os traços viram imagem, é preciso treinar de novo. Senão a rede passa a ver imagens diferentes das do treino e erra.
-5. **O telão confere cada vitória** rodando a mesma rede nos traços recebidos. Não remova essa conferência: sem ela, qualquer um publica uma vitória falsa pelo broker.
+5. **O anfitrião confere cada vitória** rodando a mesma rede nos traços recebidos, e mede o tempo com o próprio relógio. O anfitrião é o telão na aula, ou o celular de quem criou a sala. Não remova essa conferência: sem ela, qualquer um publica uma vitória falsa pelo broker.
 6. **Não trocar o link entregue no site da disciplina.** O site grava a data do envio, e uma troca faria a entrega parecer atrasada. As novidades entram nesta pasta ou são apontadas a partir dela.
 7. **Não enviar nada ao site da disciplina** sem a confirmação explícita do aluno.
 8. **Documentos em português**, sem números ou fontes inventadas. Quando não souber, escreva "não encontrei" ou "a confirmar".
@@ -91,6 +92,8 @@ Treinar de novo: `npm install` (inclui `@tensorflow/tfjs-node`), `npm run baixar
 **Não verificado:**
 - o toque num celular de verdade (só houve emulação do Chromium);
 - o Safari e o iPhone.
+
+**Salas sem telão** (14/12): qualquer pessoa cria uma sala no celular e vira anfitriã. Os resultados de cada rodada e o placar aparecem em todos os celulares. O protocolo passou a usar o prefixo de tópicos `rabisco-v2/`. Mensagens: `sala` (anfitrião, relógio e jogadores, retida), `rodada`, `placar` e `resultado` (retidas), `oi`, `sai`, `traco`, `feito` e `confere`. O registro para pesquisa continua só no telão.
 
 **Quebrado:** nada conhecido.
 
