@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#fff7e8">
 <title>Rabisco · desenhe contra a IA do seu celular</title>
+<meta name="description" content="Crie uma sala, chame a galera e desenhe: uma rede neural no seu próprio celular tenta adivinhar cada rabisco. Sem conta, sem instalar, funciona offline.">
+<meta property="og:title" content="Rabisco · desenhe contra a IA do seu celular">
+<meta property="og:description" content="Jogo de desenho em grupo julgado por uma rede neural que roda no próprio celular.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone.svg">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Gochi+Hand&display=swap" rel="stylesheet">
 <style>
@@ -12,33 +19,100 @@
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--papel);color:var(--tinta);font-family:'Bricolage Grotesque',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{background-image:radial-gradient(#e9dcc3 1.2px,transparent 1.2px);background-size:22px 22px;overscroll-behavior:none}
 [hidden]{display:none!important}
-button,input{font:inherit;color:inherit}button{cursor:pointer}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--azul);outline-offset:3px}
-.mao{font-family:'Gochi Hand',cursive}
-.app{max-width:620px;margin:0 auto;height:100dvh;padding:max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
-.logo{font-family:'Gochi Hand',cursive;font-size:56px;line-height:.9;margin:0;transform:rotate(-2deg)}
-.logo span{background:linear-gradient(transparent 62%,var(--amar) 62%)}
+.app{max-width:620px;margin:0 auto;height:100dvh;padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.app>section{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:2px 6px 8px 2px;margin:-2px -6px 0 -2px}
+/* header */
+.cabeca{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Gochi Hand',cursive;font-size:44px;line-height:.9;margin:0}
+.logo img{width:40px;height:40px;transform:rotate(-6deg);filter:drop-shadow(2px 2px 0 var(--tinta))}
+.logo span{transform:rotate(-2deg);background:linear-gradient(transparent 62%,var(--amar) 62%)}
+.cabeca .dir{display:flex;align-items:center;gap:8px}
+.cod{font-weight:800;letter-spacing:.12em;font-size:15px;border:2px solid var(--tinta);border-radius:999px;padding:4px 10px;background:#fff}
+.icone-btn{width:42px;height:42px;border:3px solid var(--tinta);border-radius:12px;background:#fff;box-shadow:2px 2px 0 var(--tinta);font-size:18px;display:grid;place-items:center;padding:0}
+body[data-rede=off] .cod{border-color:#c1121f;color:#c1121f}
+/* blocks */
 .card{background:#fff;border:3px solid var(--tinta);border-radius:var(--r);box-shadow:5px 5px 0 var(--tinta);padding:18px;display:grid;gap:12px}
 .card h2{margin:0;font-size:26px;line-height:1.1;letter-spacing:-.02em}
 .passos{margin:0;padding-left:22px;display:grid;gap:6px;font-size:17px}
-input[type=text]{width:100%;border:3px solid var(--tinta);border-radius:14px;padding:12px 14px;font-size:20px;background:var(--papel)}
-.btn{border:3px solid var(--tinta);border-radius:14px;padding:13px 18px;font-weight:800;font-size:19px;background:var(--amar);box-shadow:3px 3px 0 var(--tinta)}
+.rot{display:block;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin:0}
+input[type=text],select{width:100%;border:3px solid var(--tinta);border-radius:14px;padding:12px 14px;font-size:20px;background:var(--papel)}
+select{font-size:17px;padding:10px 12px}
+.btn{border:3px solid var(--tinta);border-radius:14px;padding:13px 18px;font-weight:800;font-size:19px;background:var(--amar);box-shadow:3px 3px 0 var(--tinta);transition:transform .08s}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinta)}.btn:disabled{opacity:.5}
-.btn.sec{background:#fff;font-weight:700}
+.btn.sec{background:#fff;font-weight:700}.btn.rosa{background:var(--rosa)}
+.linha{display:flex;gap:10px}.linha input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.1em}
+.ou{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:15px}.ou::before,.ou::after{content:"";flex:1;height:2px;background:var(--linha)}
+.link{background:none;border:0;padding:0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;color:var(--mut);justify-self:start}
 .mini{font-size:14px;color:var(--mut);margin:0}.aviso{color:#c1121f;margin:0;min-height:1.2em}
+.rodape{text-align:center}
+.av{--c:var(--rosa);flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);border:2px solid var(--tinta);display:inline-grid;place-items:center;font-weight:800;font-size:15px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--tinta);border-radius:999px;padding:2px 10px 2px 2px;font-size:15px;background:var(--papel)}.chip .av{width:24px;height:24px;font-size:13px}
+.vazio{color:var(--mut)}
+/* lobby */
+.sala-cod{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.codigo{font-size:clamp(40px,12vw,56px);font-weight:800;letter-spacing:.14em;line-height:1}
+#qr-sala{width:110px!important;height:110px!important;border:3px solid var(--tinta);border-radius:12px;flex:none}
+.jogadores{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.jogadores li{display:flex;align-items:center;gap:10px;font-size:18px;animation:entra .35s ease-out}
+.jogadores .nm{flex:1}.jogadores small{color:var(--mut)}
+.ajustes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ajustes label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--mut)}
+.espera{text-align:center;font-size:18px;margin:4px 0}
+.faixa{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--amar);border:3px solid var(--tinta);border-radius:16px;padding:10px 12px;font-weight:700}
+.faixa .btn{padding:8px 12px;font-size:16px;background:#fff}
 /* drawing */
-#desenho{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0}
+#desenho{gap:10px}
 .topo{display:flex;justify-content:space-between;align-items:end;gap:10px}
 .topo .r{font-size:14px;color:var(--mut)}
 #alvo{font-family:'Gochi Hand',cursive;font-size:clamp(38px,11vw,58px);line-height:.95}
 .relogio{font-weight:800;font-variant-numeric:tabular-nums;font-size:26px;color:var(--rosa)}
+.progresso{height:10px;border:2px solid var(--tinta);border-radius:999px;background:#fff;overflow:hidden}
+#barra{display:block;height:100%;width:100%;background:var(--verde);transition:width .25s linear}
+body.urgente #barra{background:var(--rosa)}body.urgente .topo .relogio{animation:pulsa .5s ease-in-out infinite alternate}
 .quadro{position:relative;flex:1;min-height:200px;background:#fff;border:3px solid var(--tinta);border-radius:var(--r);box-shadow:5px 5px 0 var(--tinta);overflow:hidden}
 #quadro{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 #palpite{min-height:56px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--tinta);color:#fff;border-radius:16px;padding:10px 14px;font-size:20px}
 #palpite b{font-size:24px;color:var(--amar)}#palpite span{font-weight:800;opacity:.8}#palpite small{opacity:.7}
 #palpite.certo{background:var(--verde);color:var(--tinta)}#palpite.certo b{color:var(--tinta)}
 .acoes{display:flex;gap:10px}.acoes .btn{flex:1;padding:10px}
-[data-modo=livre] .relogio{display:none}
+#acertaram:empty{display:none}
+[data-modo=livre] .relogio,[data-modo=livre] .progresso,[data-modo=livre] #acertaram{display:none}
+[data-modo=jogo] #voltar-sala{display:none}
+/* round results */
+.res-topo{text-align:center;display:grid;gap:2px}
+.res-topo .kick{color:var(--mut);font-size:15px}
+.res-topo h2{font-family:'Gochi Hand',cursive;font-size:clamp(44px,13vw,64px);line-height:.95;margin:0}
+.res-topo p{margin:0;font-weight:700}
+.voce{border:3px solid var(--tinta);border-radius:16px;padding:10px 14px;font-size:17px;text-align:center}.voce.ok{background:var(--verde)}.voce.nao{background:#fff}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.galeria .tile{margin:0;animation:entra .4s ease-out backwards}
+.galeria .tile:nth-child(2){animation-delay:.06s}.galeria .tile:nth-child(3){animation-delay:.12s}.galeria .tile:nth-child(n+4){animation-delay:.18s}
+.galeria figcaption{display:grid;gap:2px;padding:6px 8px 8px}
+.galeria .quem{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15px;padding:0}.galeria .quem .av{width:22px;height:22px;font-size:12px}
+.galeria .viu{font-size:14px;color:var(--mut);padding:0}
+.ranking{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ranking li{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--tinta);border-radius:14px;padding:6px 10px;font-size:17px}
+.ranking li.eu{background:#fff2b8}
+.ranking .pos{width:30px;font-weight:800;color:var(--mut)}.ranking .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ranking .mais{color:#078a68;font-weight:800;font-size:15px;animation:sobe .6s ease-out}
+.ranking b{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.proxima{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.proxima .relogio{font-size:20px}
+/* end */
+.fim-topo{text-align:center}.fim-topo h2{font-family:'Gochi Hand',cursive;font-size:56px;line-height:.95;margin:0}.fim-topo p{margin:4px 0 0;font-size:20px;font-weight:700}
+.podio-cel{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px}
+.podio-cel>div{background:#fff;border:3px solid var(--tinta);border-radius:16px;box-shadow:4px 4px 0 var(--tinta);padding:10px 6px;display:grid;justify-items:center;gap:4px;text-align:center;animation:entra .5s ease-out backwards}
+.podio-cel .p1{order:2;background:var(--amar);padding-top:16px;animation-delay:.3s}.podio-cel .p2{order:1;animation-delay:.15s}.podio-cel .p3{order:3;animation-delay:.45s}
+.podio-cel .medalha{font-size:34px;line-height:1}.podio-cel b{font-size:18px;word-break:break-word}.podio-cel small{color:var(--tinta);opacity:.75;font-size:13px}
+/* toasts */
+#toasts{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);display:grid;gap:6px;z-index:9;pointer-events:none;width:min(92vw,420px)}
+.toast{background:var(--tinta);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700;text-align:center;box-shadow:3px 3px 0 var(--verde);animation:entra .25s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes sobe{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pulsa{to{transform:scale(1.15)}}
 /* telão */
 .modo-telao .app{display:none}
 .telao{height:100dvh;display:grid;grid-template-columns:1fr 380px}
@@ -61,11 +135,9 @@ input[type=text]{width:100%;border:3px solid var(--tinta);border-radius:14px;pad
 #t-qr{width:130px!important;height:130px!important;border:3px solid var(--tinta);border-radius:12px}
 #t-url{font-size:19px;font-weight:800;word-break:break-all}
 .bloco h3{margin:0 0 8px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:2px solid var(--tinta);border-radius:999px;padding:3px 10px;font-size:15px;background:var(--papel)}.vazio{color:var(--mut)}
 #t-placar{margin:0;padding-left:22px;font-size:19px;display:grid;gap:4px}#t-placar b{float:right}
 .ctrl{display:flex;gap:8px;flex-wrap:wrap}.ctrl .btn{padding:10px 14px;font-size:16px}
 .grafico{display:flex;gap:14px;align-items:end;padding-top:10px}
-.grafico h4{margin:0 0 6px;font-size:15px;color:var(--mut);font-weight:700;width:100%}
 .barra{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .barra .col{height:150px;width:70%;display:flex;align-items:flex-end;border-bottom:3px solid var(--tinta)}
 .barra i{display:block;width:100%;background:var(--azul);border:3px solid var(--tinta);border-bottom:0;border-radius:8px 8px 0 0;min-height:6px}.barra i.nenhum{background:repeating-linear-gradient(45deg,#ddd 0 6px,#fff 6px 12px)}
@@ -76,43 +148,94 @@ input[type=text]{width:100%;border:3px solid var(--tinta);border-radius:14px;pad
 </style>
 </head>
 <body>
+<div id="toasts" aria-live="polite"></div>
 <main class="app">
-  <h1 class="logo"><span>rabisco</span></h1>
+  <header class="cabeca">
+    <h1 class="logo"><img src="icone.svg" alt="" width="40" height="40"><span>rabisco</span></h1>
+    <div class="dir"><span id="cod-topo" class="cod" title="Código da sala" hidden></span><button class="icone-btn som-btn" type="button"></button></div>
+  </header>
+  <div id="sem-host" class="faixa" role="status" hidden><span id="sem-host-txt"></span><button id="assumir" class="btn" type="button">Comandar a sala</button></div>
 
   <section id="entrada" data-tela>
     <div class="card">
       <h2>Desenhe. A IA do seu celular tenta adivinhar.</h2>
       <ol class="passos">
-        <li>O telão sorteia uma palavra. Todo mundo desenha ao mesmo tempo.</li>
-        <li>Uma rede neural <b>neste aparelho</b> olha cada traço e chuta o que é.</li>
-        <li>Quando ela acertar, você pontua. Mais rápido vale mais.</li>
+        <li>Crie uma sala e chame a galera pelo link ou pelo QR code.</li>
+        <li>A cada rodada, todo mundo desenha a mesma palavra. Uma rede neural <b>neste aparelho</b> olha cada traço e chuta o que é.</li>
+        <li>Quando ela acertar, você pontua. Mais rápido vale mais. No fim de cada rodada, todo mundo vê os desenhos e o placar.</li>
       </ol>
-      <input id="nome" type="text" maxlength="16" placeholder="Seu nome ou apelido" autocomplete="nickname">
-      <button id="entrar" class="btn" disabled>Entrar</button>
+      <label class="rot" for="nome">Seu nome</label>
+      <input id="nome" type="text" maxlength="16" placeholder="Nome ou apelido" autocomplete="nickname">
+      <div id="com-sala" hidden style="display:grid;gap:10px">
+        <button id="entrar" class="btn" type="button" disabled>Entrar na sala <span id="sala-cod"></span></button>
+        <button id="outra-sala" class="link" type="button">Criar outra sala ou usar outro código</button>
+      </div>
+      <div id="sem-sala" style="display:grid;gap:10px">
+        <button id="criar" class="btn" type="button" disabled>Criar sala</button>
+        <div class="ou">ou entre com um código</div>
+        <div class="linha"><input id="codigo" type="text" maxlength="24" placeholder="Código" autocapitalize="characters" autocomplete="off" aria-label="Código da sala"><button id="entrar-cod" class="btn sec" type="button" disabled>Entrar</button></div>
+      </div>
       <p id="carregando" class="mini">Carregando a IA…</p>
-      <p id="aviso" class="aviso"></p>
+      <p id="aviso" class="aviso" role="alert"></p>
     </div>
+    <p class="mini rodape">Vai projetar para a turma? <a href="?telao">Abra o modo telão</a>.</p>
+  </section>
+
+  <section id="sala" data-tela hidden>
+    <div class="card">
+      <div class="sala-cod"><div><span class="rot">Código da sala</span><div id="codigo-grande" class="codigo"></div></div><canvas id="qr-sala" aria-label="QR code da sala"></canvas></div>
+      <button id="convidar" class="btn sec" type="button">Convidar amigos</button>
+    </div>
+    <div class="card"><span id="n-jogadores" class="rot"></span><ul id="jogadores" class="jogadores"></ul></div>
+    <div id="ctrl-host" class="card" hidden>
+      <div class="ajustes"><label>Rodadas<select id="cfg-rodadas"></select></label><label>Tempo por rodada<select id="cfg-seg"></select></label></div>
+      <button id="comecar" class="btn" type="button">Começar partida</button>
+    </div>
+    <p id="espera" class="espera"></p>
+    <button id="aquecer" class="btn sec" type="button">Rabiscar enquanto espera</button>
   </section>
 
   <section id="desenho" data-tela hidden>
-    <div class="topo"><div><div class="r"><span id="eu"></span> · <span id="rodada-n"></span> · <span id="meus-pontos">0 pontos</span></div><div id="alvo"></div></div><div class="relogio"></div></div>
+    <div class="topo"><div><div class="r"><span id="eu"></span> · <span id="rodada-n"></span> · <span id="meus-pontos">0 pontos</span></div><div id="alvo"></div></div><div class="relogio" data-relogio></div></div>
+    <div class="progresso"><i id="barra"></i></div>
     <div class="quadro"><canvas id="quadro" aria-label="Quadro de desenho"></canvas></div>
     <div id="palpite" aria-live="polite">Desenhe qualquer coisa: a IA deste aparelho tenta adivinhar.</div>
-    <div class="acoes"><button id="desfazer" class="btn sec">↶ Desfazer</button><button id="limpar" class="btn sec">Limpar</button></div>
+    <div id="acertaram" class="chips"></div>
+    <div class="acoes"><button id="desfazer" class="btn sec" type="button">↶ Desfazer</button><button id="limpar" class="btn sec" type="button">Limpar</button><button id="voltar-sala" class="btn" type="button">Voltar à sala</button></div>
   </section>
 
   <section id="feito" data-tela hidden>
-    <div class="card"><h2 id="feito-titulo"></h2><p id="feito-texto" style="margin:0;font-size:19px"></p><canvas id="meu-desenho" width="480" height="480" style="width:100%;max-width:300px;aspect-ratio:1;justify-self:center;border:3px dashed var(--linha);border-radius:16px"></canvas><p class="mini">Olhe a galeria no telão.</p></div>
+    <div class="card"><h2 id="feito-titulo"></h2><p id="feito-texto" style="margin:0;font-size:19px"></p><canvas id="meu-desenho" width="480" height="480" style="width:100%;max-width:280px;aspect-ratio:1;justify-self:center;border:3px dashed var(--linha);border-radius:16px"></canvas>
+      <div id="feito-lista" class="chips"></div>
+      <p class="mini">Esperando o resto da sala. Faltam <span data-relogio></span>.</p></div>
+  </section>
+
+  <section id="resultado" data-tela hidden>
+    <div class="res-topo"><span id="res-kick" class="kick"></span><h2 id="res-palavra"></h2><p id="res-resumo"></p></div>
+    <div id="res-voce" class="voce" hidden></div>
+    <div id="res-grade" class="galeria"></div>
+    <span class="rot">Placar</span>
+    <ol id="res-ranking" class="ranking"></ol>
+    <div class="proxima"><span class="mini"><span id="prox-rot">Próxima rodada em</span> <b class="relogio" data-relogio></b></span><button id="proxima" class="btn sec" type="button" hidden>Próxima agora</button></div>
+  </section>
+
+  <section id="fim" data-tela hidden>
+    <div class="fim-topo"><h2>Fim de jogo!</h2><p id="fim-voce"></p></div>
+    <div id="fim-podio" class="podio-cel"></div>
+    <ol id="fim-resto" class="ranking"></ol>
+    <button id="de-novo" class="btn" type="button" hidden>Jogar de novo</button>
+    <p id="fim-espera" class="espera"></p>
+    <button id="sair" class="btn sec" type="button">Sair da sala</button>
   </section>
 </main>
 
 <section id="telao" data-tela class="telao" hidden>
   <div class="esq"><div id="t-palco" class="palco"></div><div id="t-grade" class="grade"></div></div>
   <aside class="lado">
-    <div class="entra"><canvas id="t-qr"></canvas><div><div class="logo" style="font-size:44px;margin-bottom:10px"><span>rabisco</span></div><p class="mini">Entre pelo celular:</p><div id="t-url"></div></div></div>
+    <div class="entra"><canvas id="t-qr"></canvas><div><div class="logo" style="font-size:40px;margin-bottom:10px"><img src="icone.svg" alt="" width="36" height="36"><span>rabisco</span></div><p class="mini">Entre pelo celular:</p><div id="t-url"></div></div></div>
     <div class="bloco"><h3 id="t-n"></h3><div id="t-gente" class="chips"></div></div>
     <div class="bloco"><h3>Placar</h3><ol id="t-placar"></ol></div>
-    <div class="bloco ctrl"><button id="t-comecar" class="btn">Começar</button><button id="t-encerrar" class="btn sec">Encerrar</button><button id="t-baixar" class="btn sec">Baixar registro</button></div>
+    <div class="bloco ctrl"><button id="t-comecar" class="btn" type="button">Começar</button><button id="t-encerrar" class="btn sec" type="button">Encerrar</button><button id="t-baixar" class="btn sec" type="button">Baixar registro</button><button class="btn sec som-btn" type="button"></button></div>
     <p class="mini">Cada desenho é julgado no celular de quem desenhou. O telão roda a mesma IA de novo para conferir cada vitória.</p>
   </aside>
 </section>

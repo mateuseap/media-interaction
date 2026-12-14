@@ -1,5 +1,5 @@
 import { strict as a } from 'node:assert';
-import { escolherPalavras, pontos, pt, reconheceu, resumo, sanear, simplificar } from './regras';
+import { classificar, codigoSala, corDe, CORES, escolherPalavras, normalizarSala, pontos, pt, reconheceu, resumo, sanear, simplificar } from './regras';
 import { rasterizar } from './raster';
 const s = simplificar([[0, 1, 2, 3, 4, 100], [0, 0.1, 0, 0.1, 0, 0]]); a.deepEqual(s, [[0, 100], [0, 0]]);
 a.equal(simplificar([[0, 50, 100], [0, 50, 0]])[0].length, 3);
@@ -13,4 +13,8 @@ a.deepEqual(resumo([{ ms: 3000 }, { ms: null }, { ms: 1000 }]), { total: 3, reco
 a.equal(resumo([]).mediana, null);
 const img = rasterizar([[[0, 255], [0, 255]]]); a.equal(img.length, 784); a.ok(Math.max(...img) === 1); a.ok(img[0] === 0 || img[0] > 0);
 a.equal(Math.max(...rasterizar([])), 0);
+a.match(codigoSala(), /^[a-hjkmnp-z2-9]{5}$/); a.equal(codigoSala(() => 0), 'aaaaa');
+a.equal(normalizarSala(' AbC-12!<x> '), 'abc-12x'); a.equal(normalizarSala(null), ''); a.equal(normalizarSala('a'.repeat(40)).length, 24);
+a.equal(corDe('abc'), corDe('abc')); a.ok(CORES.includes(corDe('xyz')));
+a.deepEqual(classificar({ a: { nome: 'Bia', pontos: 50, acertos: 1 }, b: { nome: 'Ana', pontos: 50, acertos: 1 }, c: { nome: 'Caio', pontos: 90, acertos: 2 } }).map((p) => p.id), ['c', 'b', 'a']);
 console.log('regras ok');
